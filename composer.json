@@ -68,7 +68,11 @@
         "post-update-cmd": [
             "@auto-scripts"
         ],
-        "post-autoload-dump": "vendor/bin/captainhook install --only-enabled -f"
+        "post-autoload-dump": "vendor/bin/captainhook install --only-enabled -f",
+        "test": "php bin/phpunit",
+        "stan": "phpstan",
+        "cs": "php-cs-fixer fix src tests --config=.php-cs-fixer.dist.php",
+        "lint": ["@stan", "@cs"]
     },
     "conflict": {
         "symfony/symfony": "*"
