@@ -19,7 +19,7 @@
         "enabled": true,
         "actions": [
             {
-                "action": "vendor/bin/phpstan"
+                "action": "vendor/bin/phpstan --memory-limit=512M"
             },
             {
                 "action": "php bin/phpunit --testdox"
