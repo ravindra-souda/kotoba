@@ -187,6 +187,46 @@ class ScriptTest extends TestCase
     }
 
     /**
+     * @return array<array<null|false|string>>
+     */
+    public function detectProvider(): array
+    {
+        $tests = [
+            ['あ', Noun::HIRAGANA],
+            ['しゃ', Noun::HIRAGANA],
+            ['ひ、び、か', Noun::HIRAGANA],
+            ['ゐ', Noun::HIRAGANA],
+            ['ア', Noun::KATAKANA],
+            ['シュ', Noun::KATAKANA],
+            ['ヒ、ビ、カ', Noun::KATAKANA],
+            ['ヰ', Noun::KATAKANA],
+            ['a', Noun::ROMAJI],
+            ['ā', Noun::ROMAJI],
+            'empty' => ['', null],
+            'integer' => ['1', null],
+            ['字', null],
+            ['食べる', null],
+            ['ちュ', null],
+            ['チょ', null],
+            ['あa', null],
+            ['アa', null],
+            ['あア', null],
+        ];
+
+        return $this->setProviderKeys($tests);
+    }
+
+    /**
+     * @dataProvider detectProvider
+     */
+    public function testDetect(
+        string $string,
+        string|null $expected,
+    ): void {
+        $this->assertSame($expected, Noun::detect($string));
+    }
+
+    /**
      * @param array<int|string,array<null|false|string>> $tests
      *
      * @return array<string,array<null|false|string>>
