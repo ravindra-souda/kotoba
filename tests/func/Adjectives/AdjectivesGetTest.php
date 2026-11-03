@@ -175,7 +175,10 @@ class AdjectivesGetTest extends ApiTestCase
             static::createClient()->request(
                 'POST',
                 '/api/cards/adjectives',
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
 
             static::assertResponseStatusCodeSame(201);
@@ -354,10 +357,10 @@ class AdjectivesGetTest extends ApiTestCase
         );
         $content = json_decode($response->getContent(), true);
 
-        $this->assertSame(count($expected), $content['hydra:totalItems']);
+        $this->assertSame(count($expected), $content['totalItems']);
         $this->assertArraySubset(
             array_slice($expected, 0, $this->getItemsPerPage()),
-            $content['hydra:member']
+            $content['member']
         );
         $this->assertMatchesResourceCollectionJsonSchema(Adjective::class);
     }
@@ -438,14 +441,14 @@ class AdjectivesGetTest extends ApiTestCase
         );
         $content = json_decode($response->getContent(), true);
 
-        $this->assertSame(count($expected), $content['hydra:totalItems']);
+        $this->assertSame(count($expected), $content['totalItems']);
         for ($i = 0; $i < count($expected); ++$i) {
             if ($i >= $this->getItemsPerPage()) {
                 break;
             }
             $this->assertArraySubset(
                 $expected[$i],
-                $content['hydra:member'][$i]
+                $content['member'][$i]
             );
         }
         $this->assertMatchesResourceCollectionJsonSchema(Adjective::class);
@@ -465,14 +468,14 @@ class AdjectivesGetTest extends ApiTestCase
         );
 
         $content = json_decode($response->getContent(), true);
-        $this->assertSame(1, $content['hydra:totalItems']);
+        $this->assertSame(1, $content['totalItems']);
         $this->assertArraySubset(
             self::GET_SORT_FIXTURES['search_and_sort'][0],
-            $content['hydra:member'][0]
+            $content['member'][0]
         );
         $this->assertMatchesResourceCollectionJsonSchema(Adjective::class);
 
-        return $content['hydra:member'][0]['@id'];
+        return $content['member'][0]['@id'];
     }
 
     /**
@@ -491,7 +494,7 @@ class AdjectivesGetTest extends ApiTestCase
         );
         $content = json_decode($response->getContent(), true);
 
-        $this->assertArrayNotHasKey('hydra:totalItems', $content);
+        $this->assertArrayNotHasKey('totalItems', $content);
         $this->assertJsonContains(
             self::GET_SORT_FIXTURES['search_and_sort'][0]
         );
@@ -535,8 +538,8 @@ class AdjectivesGetTest extends ApiTestCase
         );
 
         $this->assertJsonContains([
-            '@type' => 'hydra:Collection',
-            'hydra:totalItems' => 0,
+            '@type' => 'Collection',
+            'totalItems' => 0,
         ]);
     }
 
@@ -561,17 +564,17 @@ class AdjectivesGetTest extends ApiTestCase
             'application/ld+json; charset=utf-8'
         );
         $this->assertJsonContains([
-            '@type' => 'hydra:Collection',
-            'hydra:totalItems' => $totalItems,
-            'hydra:view' => [
-                '@type' => 'hydra:PartialCollectionView',
-                'hydra:first' => '/api/cards/adjectives?romaji=pagination&page=1',
-                'hydra:last' => '/api/cards/adjectives?romaji=pagination&page='.$lastPage,
-                'hydra:next' => '/api/cards/adjectives?romaji=pagination&page=2',
+            '@type' => 'Collection',
+            'totalItems' => $totalItems,
+            'view' => [
+                '@type' => 'PartialCollectionView',
+                'first' => '/api/cards/adjectives?romaji=pagination&page=1',
+                'last' => '/api/cards/adjectives?romaji=pagination&page='.$lastPage,
+                'next' => '/api/cards/adjectives?romaji=pagination&page=2',
             ],
         ]);
         $content = json_decode($response->getContent(), true);
-        $this->assertCount($itemsPerPage, $content['hydra:member']);
+        $this->assertCount($itemsPerPage, $content['member']);
 
         $response = static::createClient()->request(
             'GET',
@@ -579,10 +582,10 @@ class AdjectivesGetTest extends ApiTestCase
         );
         $this->assertResponseStatusCodeSame(200);
         $content = json_decode($response->getContent(), true);
-        $this->assertCount($itemsPerPage, $content['hydra:member']);
+        $this->assertCount($itemsPerPage, $content['member']);
         $this->assertArraySubset(
             self::GET_SORT_FIXTURES['romaji_desc'][1],
-            $content['hydra:member'][2]
+            $content['member'][2]
         );
 
         // client-side pagination options should be disabled
@@ -592,11 +595,11 @@ class AdjectivesGetTest extends ApiTestCase
         );
         $this->assertResponseStatusCodeSame(200);
         $this->assertJsonContains([
-            '@type' => 'hydra:Collection',
-            'hydra:totalItems' => $totalItems,
+            '@type' => 'Collection',
+            'totalItems' => $totalItems,
         ]);
         $content = json_decode($response->getContent(), true);
-        $this->assertCount($itemsPerPage, $content['hydra:member']);
+        $this->assertCount($itemsPerPage, $content['member']);
 
         $response = static::createClient()->request(
             'GET',
@@ -604,11 +607,11 @@ class AdjectivesGetTest extends ApiTestCase
         );
         $this->assertResponseStatusCodeSame(200);
         $this->assertJsonContains([
-            '@type' => 'hydra:Collection',
-            'hydra:totalItems' => $totalItems,
+            '@type' => 'Collection',
+            'totalItems' => $totalItems,
         ]);
         $content = json_decode($response->getContent(), true);
-        $this->assertCount($itemsPerPage, $content['hydra:member']);
+        $this->assertCount($itemsPerPage, $content['member']);
     }
 
     private function getItemsPerPage(): int

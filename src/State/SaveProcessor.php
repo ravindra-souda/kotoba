@@ -16,15 +16,13 @@ use App\Document\Noun;
 use App\Document\Verb;
 
 /**
- * @template T
- *
- * @template-implements ProcessorInterface<T>
+ * @implements ProcessorInterface<Adjective|Deck|DeckInput|Kana|Kanji|Noun|Verb, Adjective|Deck|Kana|Kanji|Noun|Verb>
  */
 final class SaveProcessor implements ProcessorInterface
 {
     /**
-     * @param ProcessorInterface<T> $persistProcessor
-     * @param ProcessorInterface<T> $removeProcessor
+     * @param ProcessorInterface<Adjective|Deck|DeckInput|Kana|Kanji|Noun|Verb, Adjective|Deck|Kana|Kanji|Noun|Verb> $persistProcessor
+     * @param ProcessorInterface<Adjective|Deck|DeckInput|Kana|Kanji|Noun|Verb, Adjective|Deck|Kana|Kanji|Noun|Verb> $removeProcessor
      */
     public function __construct(
         private ProcessorInterface $persistProcessor,
@@ -38,7 +36,7 @@ final class SaveProcessor implements ProcessorInterface
         array $uriVariables = [],
         array $context = [],
     ): Adjective|Deck|Kana|Kanji|Noun|Verb|null {
-        if ($operation instanceof Delete) {
+        if ($operation instanceof Delete && !$data instanceof DeckInput) {
             $data->onDelete();
 
             return $this

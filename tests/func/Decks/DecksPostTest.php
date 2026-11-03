@@ -399,7 +399,10 @@ class DecksPostTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => $payload]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $payload,
+            ]
         );
 
         $this->assertResponseStatusCodeSame(201);
@@ -428,7 +431,10 @@ class DecksPostTest extends ApiTestCase
             static::createClient()->request(
                 'POST',
                 '/api/decks',
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
 
             $this->assertResponseStatusCodeSame(201);
@@ -452,10 +458,10 @@ class DecksPostTest extends ApiTestCase
         );
         $content = json_decode($response->getContent(), true);
 
-        $this->assertSame(3, $content['hydra:totalItems']);
+        $this->assertSame(3, $content['totalItems']);
         $this->assertMatchesResourceCollectionJsonSchema(Deck::class);
 
-        foreach ($content['hydra:member'] as $deck) {
+        foreach ($content['member'] as $deck) {
             $this->assertNotContains(
                 self::$cardsToBeRemoved['kanji_to_delete']['content'],
                 $deck['cards']
@@ -498,7 +504,10 @@ class DecksPostTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => $payload]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $payload,
+            ]
         );
 
         if (isset($payload['title'])
@@ -506,14 +515,17 @@ class DecksPostTest extends ApiTestCase
             $response = static::createClient()->request(
                 'POST',
                 '/api/decks',
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
         }
 
         $this->assertResponseStatusCodeSame(422);
         $this->assertResponseHeaderSame(
             'content-type',
-            'application/ld+json; charset=utf-8'
+            'application/problem+json; charset=utf-8'
         );
 
         // needed to trigger the exception
@@ -546,13 +558,16 @@ class DecksPostTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => $payload]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $payload,
+            ]
         );
 
         $this->assertResponseStatusCodeSame(422);
         $this->assertResponseHeaderSame(
             'content-type',
-            'application/ld+json; charset=utf-8'
+            'application/problem+json; charset=utf-8'
         );
 
         // needed to trigger the exception
@@ -594,13 +609,16 @@ class DecksPostTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => $payload]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $payload,
+            ]
         );
 
         $this->assertResponseStatusCodeSame(422);
         $this->assertResponseHeaderSame(
             'content-type',
-            'application/ld+json; charset=utf-8'
+            'application/problem+json; charset=utf-8'
         );
 
         // needed to trigger the exception
@@ -621,7 +639,10 @@ class DecksPostTest extends ApiTestCase
             $response = static::createClient()->request(
                 'POST',
                 '/api/decks',
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
 
             $this->assertResponseStatusCodeSame(201);
@@ -693,7 +714,10 @@ class DecksPostTest extends ApiTestCase
             $response = static::createClient()->request(
                 'POST',
                 '/api/decks',
-                ['json' => $deck]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $deck,
+                ]
             );
             $this->assertResponseStatusCodeSame(201);
             $increments[] = strstr(
@@ -718,7 +742,10 @@ class DecksPostTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => self::UNIQUE_INCREMENT_DECKS[2]]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => self::UNIQUE_INCREMENT_DECKS[2],
+            ]
         );
         $this->assertResponseStatusCodeSame(201);
 

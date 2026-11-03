@@ -42,7 +42,10 @@ trait CardAssociationTrait
             $response = static::createClient()->request(
                 'POST',
                 '/api/cards/'.$path,
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
 
             static::assertResponseStatusCodeSame(201);

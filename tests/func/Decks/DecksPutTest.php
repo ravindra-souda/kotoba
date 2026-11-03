@@ -672,7 +672,10 @@ class DecksPutTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => $fixture]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $fixture,
+            ]
         );
         $this->assertResponseStatusCodeSame(201);
         $_id = json_decode($response->getContent(), true)['@id'];
@@ -716,7 +719,10 @@ class DecksPutTest extends ApiTestCase
             $response = static::createClient()->request(
                 'POST',
                 '/api/decks',
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
             $this->assertResponseStatusCodeSame(201);
             $_id = json_decode($response->getContent(), true)['@id'];
@@ -755,10 +761,10 @@ class DecksPutTest extends ApiTestCase
         );
         $content = json_decode($response->getContent(), true);
 
-        $this->assertSame(3, $content['hydra:totalItems']);
+        $this->assertSame(3, $content['totalItems']);
         $this->assertMatchesResourceCollectionJsonSchema(Deck::class);
 
-        foreach ($content['hydra:member'] as $deck) {
+        foreach ($content['member'] as $deck) {
             $this->assertNotContains(
                 self::$cardsToBeRemoved['kana_to_delete']['content'],
                 $deck['cards']
@@ -806,7 +812,10 @@ class DecksPutTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => $fixture]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $fixture,
+            ]
         );
         $this->assertResponseStatusCodeSame(201);
         $_id = json_decode($response->getContent(), true)['@id'];
@@ -816,7 +825,10 @@ class DecksPutTest extends ApiTestCase
             $response = static::createClient()->request(
                 'POST',
                 '/api/decks',
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
 
             // needed because request() is asynchronous
@@ -842,7 +854,7 @@ class DecksPutTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(422);
         $this->assertResponseHeaderSame(
             'content-type',
-            'application/ld+json; charset=utf-8'
+            'application/problem+json; charset=utf-8'
         );
 
         // needed to trigger the exception
@@ -855,7 +867,10 @@ class DecksPutTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => self::PUT_INVALID_ASSOCIATIONS_DECK]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => self::PUT_INVALID_ASSOCIATIONS_DECK,
+            ]
         );
         $this->assertResponseStatusCodeSame(201);
         $_id = json_decode($response->getContent(), true)['@id'];
@@ -897,7 +912,7 @@ class DecksPutTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(422);
         $this->assertResponseHeaderSame(
             'content-type',
-            'application/ld+json; charset=utf-8'
+            'application/problem+json; charset=utf-8'
         );
 
         // needed to trigger the exception
@@ -911,10 +926,12 @@ class DecksPutTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/decks',
-            ['json' => [
-                ...self::PUT_COMPLETE_VALID_DECK,
-                'title' => $title,
-            ],
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => [
+                    ...self::PUT_COMPLETE_VALID_DECK,
+                    'title' => $title,
+                ],
             ],
         );
         $this->assertResponseStatusCodeSame(201);
@@ -972,7 +989,7 @@ class DecksPutTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(422);
         $this->assertResponseHeaderSame(
             'content-type',
-            'application/ld+json; charset=utf-8'
+            'application/problem+json; charset=utf-8'
         );
 
         // needed to trigger the exception
@@ -991,7 +1008,10 @@ class DecksPutTest extends ApiTestCase
             $response = static::createClient()->request(
                 'POST',
                 '/api/decks',
-                ['json' => $payload]
+                [
+                    'headers' => ['Content-Type' => 'application/ld+json'],
+                    'json' => $payload,
+                ]
             );
             $this->assertResponseStatusCodeSame(201);
             $_id = json_decode($response->getContent(), true)['@id'];
@@ -1076,6 +1096,7 @@ class DecksPutTest extends ApiTestCase
             'PUT',
             'api/decks/dummy',
             [
+                'headers' => ['Content-Type' => 'application/ld+json'],
                 'json' => [
                     ...self::PUT_COMPLETE_VALID_DECK,
                     'title' => 'Unknown deck',
@@ -1091,6 +1112,7 @@ class DecksPutTest extends ApiTestCase
             'POST',
             '/api/decks',
             [
+                'headers' => ['Content-Type' => 'application/ld+json'],
                 'json' => [
                     ...self::PUT_COMPLETE_VALID_DECK,
                     'title' => 'is patch allowed ?',
