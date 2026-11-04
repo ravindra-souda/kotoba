@@ -89,7 +89,9 @@ trait MeaningTrait
     }
 
     /**
-     * @param array<string,array<string>> $meaning
+     * @param null|array<string,array<string>>|string $meaning
+     *
+     * @return int<0,3>
      */
     public static function isValidMeaning(array|string|null $meaning): int
     {
@@ -105,11 +107,13 @@ trait MeaningTrait
             if (!in_array($userLang, self::ALLOWED_LANGS)) {
                 return 2;
             }
+
+            /** @var array<string>|mixed $userMeanings */
             if (!is_array($userMeanings) || empty($userMeanings[0])) {
                 return 3;
             }
             foreach ($userMeanings as $userMeaning) {
-                /** @var array<string> $userMeaning */
+                /** @var array<string>|mixed $userMeaning */
                 if (!is_array($userMeaning)
                     || '' === trim($userMeaning[0] ?? '')) {
                     return 3;

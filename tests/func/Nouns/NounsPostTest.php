@@ -281,7 +281,7 @@ class NounsPostTest extends ApiTestCase
         $provider = [];
 
         foreach (self::POST_COMPLETE_VALID_NOUNS as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_NOUNS[$key] ?? $value;
+            $expected = self::POST_COMPLETE_EXPECTED_NOUNS[$key];
             $provider[$key] = [$value, $expected];
         }
 

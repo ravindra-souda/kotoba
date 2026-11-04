@@ -949,7 +949,6 @@ class VerbsPutTest extends ApiTestCase
             $fixture = self::PUT_FIXTURE_VERBS[$fixture];
             $payload = array_merge($fixture, $payload);
 
-            /** @var array<string,mixed> $doc */
             $doc = self::PUT_EXPECTED_VERBS[$key]['doc'];
 
             $expected = array_filter($doc, fn ($val) => !is_null($val));

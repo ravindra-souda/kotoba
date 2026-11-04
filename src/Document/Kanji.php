@@ -225,10 +225,11 @@ class Kanji extends Card
         }
 
         array_walk($this->kunyomi, function (&$value) {
-            $value = $this->toHiragana($value);
-            if (!$value) {
+            $convertedValue = $this->toHiragana($value);
+            if (!$convertedValue) {
                 throw new \Exception('Error converting kunyomi to hiragana');
             }
+            $value = $convertedValue;
         });
 
         return $this;
@@ -241,10 +242,11 @@ class Kanji extends Card
         }
 
         array_walk($this->onyomi, function (&$value) {
-            $value = $this->toKatakana($value, false);
-            if (!$value) {
+            $convertedValue = $this->toKatakana($value, false);
+            if (!$convertedValue) {
                 throw new \Exception('Error converting onyomi to katakana');
             }
+            $value = $convertedValue;
         });
 
         return $this;

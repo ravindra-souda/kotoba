@@ -51,10 +51,6 @@ trait HiraganaTrait
 
     public function hasHiraganaOrKatakana(): bool
     {
-        if (!property_exists($this, 'katakana')) {
-            return null !== $this->hiragana;
-        }
-
         return null !== $this->hiragana || null !== $this->katakana;
     }
 
@@ -72,10 +68,6 @@ trait HiraganaTrait
             ->atPath('hiragana')
             ->addViolation()
         ;
-
-        if (!property_exists($this, 'katakana')) {
-            return;
-        }
 
         $context
             ->buildViolation(Card::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA)

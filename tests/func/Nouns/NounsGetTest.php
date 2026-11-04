@@ -142,7 +142,7 @@ class NounsGetTest extends ApiTestCase
             fn (&$fixture) => $fixture['romaji'] =
                 'pagination'.
                 Noun::toRomaji(
-                    $fixture['hiragana'] ?? $fixture['katakana'] ?? ''
+                    $fixture['hiragana'] ?? $fixture['katakana']
                 )
         );
         foreach ($fixtures as $payload) {

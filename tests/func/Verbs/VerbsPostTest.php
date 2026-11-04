@@ -679,7 +679,7 @@ class VerbsPostTest extends ApiTestCase
         $provider = [];
 
         foreach (self::POST_COMPLETE_VALID_VERBS as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_VERBS[$key] ?? $value;
+            $expected = self::POST_COMPLETE_EXPECTED_VERBS[$key];
             $provider[$key] = [$value, $expected];
         }
 

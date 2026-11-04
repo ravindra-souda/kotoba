@@ -230,6 +230,9 @@ class Adjective extends Card
         return $this->romaji;
     }
 
+    /**
+     * @return int<0,2>
+     */
     public function isValidGroup(): int
     {
         if (self::NA_ADJECTIVE === $this->group) {
@@ -280,8 +283,13 @@ class Adjective extends Card
         }
 
         [$base, $altBase] = $replacements;
-        $bases = [$base, mb_substr($base ?? '', 0, -1)];
-        $altBases = [$altBase, mb_substr($altBase ?? '', 0, -1)];
+
+        if (null === $base || null === $altBase) {
+            return $this;
+        }
+
+        $bases = [$base, mb_substr($base, 0, -1)];
+        $altBases = [$altBase, mb_substr($altBase, 0, -1)];
 
         $altInflections = str_replace(
             $bases,
