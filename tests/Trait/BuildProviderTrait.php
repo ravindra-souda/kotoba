@@ -100,8 +100,8 @@ trait BuildProviderTrait
             $prop = array_key_first($maxlength);
 
             /** @var AdjectiveType|DeckType $payload */
-            $payload[$prop] =
-                str_repeat(
+            $payload[$prop]
+                = str_repeat(
                     $maxlength[$prop],
                     (int) $test['message']['values'] + 1
                 );

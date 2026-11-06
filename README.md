@@ -25,17 +25,36 @@ http://localhost:8080/api
 ## Installation
 
 ```sh
-docker compose up -d
-docker compose exec app composer i
+sh hajime.sh
 ```
-
-Le wrapper ```./bin/composer``` peut être utile pour ne pas avoir à taper ```docker compose exec app composer``` à chaque fois.
+Ce script lance successivement :
 
 ```sh
-./bin/composer i
+# Démarrage des containers
+docker compose up -d
+
+# Installation des dépendances
+docker compose exec app composer i
+
+# Installation des dépendances dev
+docker compose exec app phive install
 ```
 
-De même avec ```./bin/php``` si vous souhaitez appeler PHP depuis le container app.
+#### Wrappers
+
+Quelques wrappers utiles pour ne pas avoir à taper ```docker compose exec app + <ma_commande>``` à chaque fois.
+
+| Wrapper | Exécute |
+|--------|--------|
+| ```./bin/composer <paramètre>``` | ```docker compose exec app composer <paramètre>``` |
+| ```./bin/php <paramètre>``` | ```docker compose exec app php <paramètre>``` |
+| ```./bin/phive <paramètre>``` | ```docker compose exec app phive <paramètre>``` |
+
+#### Arrêt de l'application
+
+```sh
+docker compose down -v
+```
 
 ## Scripts
 
@@ -82,7 +101,7 @@ git commit -m 'message' --no-verify
 ## Mise en production
 
 ```sh
-sh hajime.sh
+sh prod.sh
 ```
 
 Une image de l'application sera créée, sans Composer ni les dépendances dev.

@@ -17,6 +17,7 @@ use App\Document\Kanji;
 use App\Document\Noun;
 use App\Document\Verb;
 use App\Exception\CardsNotFoundException;
+use App\Repository\DeckRepository;
 use Doctrine\ODM\MongoDB\DocumentManager;
 
 final class DtoToDeckHelper
@@ -60,7 +61,7 @@ final class DtoToDeckHelper
         }
 
         if ($operation instanceof Put && isset($uriVariables['code'])) {
-            /** @var \App\Repository\DeckRepository<object> $repo */
+            /** @var DeckRepository<object> $repo */
             $repo = $this
                 ->dm
                 ->getRepository(Deck::class)

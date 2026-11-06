@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\EventListener;
 
 use App\Document\AbstractKotobaDocument as Doc;
+use App\Repository\AbstractKotobaRepository;
+use Cocur\Slugify\Slugify;
+use Cocur\Slugify\SlugifyInterface;
 use Doctrine\Bundle\MongoDBBundle\Attribute\AsDocumentListener;
 use Doctrine\ODM\MongoDB\DocumentManager;
 use Doctrine\ODM\MongoDB\Event\LifecycleEventArgs;
@@ -16,9 +19,9 @@ class PrePersistListener
     use Trait\SlugifyCodeTrait;
 
     public function __construct(
-        \Cocur\Slugify\SlugifyInterface $slugify,
+        SlugifyInterface $slugify,
     ) {
-        /** @var \Cocur\Slugify\Slugify $slugify */
+        /** @var Slugify $slugify */
         $this->slugify = $slugify;
     }
 
@@ -47,7 +50,7 @@ class PrePersistListener
     {
         $className = get_class($doc);
 
-        /** @var \App\Repository\AbstractKotobaRepository<object> $repo */
+        /** @var AbstractKotobaRepository<object> $repo */
         $repo = $dm->getRepository($className);
 
         try {

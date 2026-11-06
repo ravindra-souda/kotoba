@@ -12,8 +12,8 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 trait HiraganaTrait
 {
-    public const VALIDATION_ERR_HIRAGANA =
-        'must be written using only hiragana';
+    public const VALIDATION_ERR_HIRAGANA
+        = 'must be written using only hiragana';
 
     /** Must be written using only hiragana */
     #[Assert\Length(

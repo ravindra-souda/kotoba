@@ -166,6 +166,34 @@ class KanjiGetTest extends ApiTestCase
     }
 
     /**
+     * @dataProvider searchKanjiProvider
+     *
+     * @param list<KanjiType> $expected
+     */
+    public function testKanjiGetSearch(
+        string $url,
+        array $expected,
+    ): void {
+        $response = static::createClient()->request(
+            'GET',
+            '/api/cards/kanji'.$url,
+        );
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertResponseHeaderSame(
+            'content-type',
+            'application/ld+json; charset=utf-8'
+        );
+        $content = json_decode($response->getContent(), true);
+
+        $this->assertSame(count($expected), $content['hydra:totalItems']);
+        $this->assertArraySubset(
+            array_slice($expected, 0, $this->getItemsPerPage()),
+            $content['hydra:member']
+        );
+        $this->assertMatchesResourceCollectionJsonSchema(Kanji::class);
+    }
+
+    /**
      * @return array<string,array<string,list<KanjiType>|string>>
      */
     public function searchKanjiProvider(): array
@@ -250,34 +278,6 @@ class KanjiGetTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @dataProvider searchKanjiProvider
-     *
-     * @param list<KanjiType> $expected
-     */
-    public function testKanjiGetSearch(
-        string $url,
-        array $expected,
-    ): void {
-        $response = static::createClient()->request(
-            'GET',
-            '/api/cards/kanji'.$url,
-        );
-        $this->assertResponseStatusCodeSame(200);
-        $this->assertResponseHeaderSame(
-            'content-type',
-            'application/ld+json; charset=utf-8'
-        );
-        $content = json_decode($response->getContent(), true);
-
-        $this->assertSame(count($expected), $content['hydra:totalItems']);
-        $this->assertArraySubset(
-            array_slice($expected, 0, $this->getItemsPerPage()),
-            $content['hydra:member']
-        );
-        $this->assertMatchesResourceCollectionJsonSchema(Kanji::class);
-    }
-
     public function testKanjiGetOneKanji(): string
     {
         $response = static::createClient()->request(
@@ -336,16 +336,6 @@ class KanjiGetTest extends ApiTestCase
     }
 
     /**
-     * @return array<array<string>>
-     */
-    public function emptyCollectionProvider(): array
-    {
-        return [
-            'field' => ['?kunyomi=っ'],
-        ];
-    }
-
-    /**
      * @dataProvider emptyCollectionProvider
      */
     public function testKanjiGetEmptyCollection(string $url): void
@@ -364,6 +354,16 @@ class KanjiGetTest extends ApiTestCase
             '@type' => 'hydra:Collection',
             'hydra:totalItems' => 0,
         ]);
+    }
+
+    /**
+     * @return array<array<string>>
+     */
+    public function emptyCollectionProvider(): array
+    {
+        return [
+            'field' => ['?kunyomi=っ'],
+        ];
     }
 
     public function testKanjiGetPagination(): void
@@ -391,12 +391,12 @@ class KanjiGetTest extends ApiTestCase
             'hydra:totalItems' => $totalItems,
             'hydra:view' => [
                 '@type' => 'hydra:PartialCollectionView',
-                'hydra:first' => '/api/cards/kanji?onyomi='.
-                    urlencode('タイ').'&page=1',
-                'hydra:last' => '/api/cards/kanji?onyomi='.
-                    urlencode('タイ').'&page='.$lastPage,
-                'hydra:next' => '/api/cards/kanji?onyomi='.
-                    urlencode('タイ').'&page=2',
+                'hydra:first' => '/api/cards/kanji?onyomi='
+                    .urlencode('タイ').'&page=1',
+                'hydra:last' => '/api/cards/kanji?onyomi='
+                    .urlencode('タイ').'&page='.$lastPage,
+                'hydra:next' => '/api/cards/kanji?onyomi='
+                    .urlencode('タイ').'&page=2',
             ],
         ]);
         $firstPageContent = json_decode($response->getContent(), true);

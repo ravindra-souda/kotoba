@@ -13,6 +13,16 @@ use PHPUnit\Framework\TestCase;
 class ScriptTest extends TestCase
 {
     /**
+     * @dataProvider toHiraganaProvider
+     */
+    public function testToHiragana(
+        ?string $string,
+        bool|string|null $expected,
+    ): void {
+        $this->assertSame($expected, Noun::toHiragana($string));
+    }
+
+    /**
      * @return array<string,array<null|false|string>>
      */
     public function toHiraganaProvider(): array
@@ -64,15 +74,13 @@ class ScriptTest extends TestCase
     }
 
     /**
-     * @dataProvider toHiraganaProvider
-     *
-     * @param ?string $string
+     * @dataProvider toKatakanaProvider
      */
-    public function testToHiragana(
+    public function testToKatakana(
         ?string $string,
-        string|null|bool $expected,
+        bool|string|null $expected,
     ): void {
-        $this->assertSame($expected, Noun::toHiragana($string));
+        $this->assertSame($expected, Noun::toKatakana($string));
     }
 
     /**
@@ -118,15 +126,13 @@ class ScriptTest extends TestCase
     }
 
     /**
-     * @dataProvider toKatakanaProvider
-     *
-     * @param ?string $string
+     * @dataProvider toRomajiProvider
      */
-    public function testToKatakana(
+    public function testToRomaji(
         ?string $string,
-        string|null|bool $expected,
+        bool|string|null $expected,
     ): void {
-        $this->assertSame($expected, Noun::toKatakana($string));
+        $this->assertSame($expected, Noun::toRomaji($string));
     }
 
     /**
@@ -175,15 +181,13 @@ class ScriptTest extends TestCase
     }
 
     /**
-     * @dataProvider toRomajiProvider
-     *
-     * @param ?string $string
+     * @dataProvider detectProvider
      */
-    public function testToRomaji(
-        ?string $string,
-        string|null|bool $expected,
+    public function testDetect(
+        string $string,
+        ?string $expected,
     ): void {
-        $this->assertSame($expected, Noun::toRomaji($string));
+        $this->assertSame($expected, Noun::detect($string));
     }
 
     /**
@@ -214,16 +218,6 @@ class ScriptTest extends TestCase
         ];
 
         return $this->setProviderKeys($tests);
-    }
-
-    /**
-     * @dataProvider detectProvider
-     */
-    public function testDetect(
-        string $string,
-        string|null $expected,
-    ): void {
-        $this->assertSame($expected, Noun::detect($string));
     }
 
     /**

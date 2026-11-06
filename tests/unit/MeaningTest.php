@@ -13,6 +13,18 @@ use PHPUnit\Framework\TestCase;
 class MeaningTest extends TestCase
 {
     /**
+     * @dataProvider isValidMeaningProvider
+     *
+     * @param null|array<mixed>|string $meaning
+     */
+    public function testIsValidMeaning(
+        array|string|null $meaning,
+        int $expected,
+    ): void {
+        $this->assertSame($expected, Noun::isValidMeaning($meaning));
+    }
+
+    /**
      * @return array<string,array<mixed>|int>
      */
     public function isValidMeaningProvider(): array
@@ -136,17 +148,5 @@ class MeaningTest extends TestCase
                 3,
             ],
         ];
-    }
-
-    /**
-     * @dataProvider isValidMeaningProvider
-     *
-     * @param null|array<mixed>|string $meaning
-     */
-    public function testIsValidMeaning(
-        string|array|null $meaning,
-        int $expected,
-    ): void {
-        $this->assertSame($expected, Noun::isValidMeaning($meaning));
     }
 }

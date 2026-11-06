@@ -72,7 +72,7 @@
         "post-autoload-dump": "vendor/bin/captainhook install --only-enabled -f",
         "test": "php bin/phpunit --testdox",
         "stan": "phpstan --memory-limit=512M",
-        "cs": "php-cs-fixer fix src tests --config=.php-cs-fixer.dist.php --allow-risky=yes --path-mode=intersection",
+        "cs": "tools/php-cs-fixer fix src tests --config=.php-cs-fixer.dist.php --allow-risky=yes --path-mode=intersection",
         "lint": ["@stan", "@cs"]
     },
     "conflict": {
@@ -87,7 +87,6 @@
     },
     "require-dev": {
         "captainhook/captainhook": "^5.17",
-        "friendsofphp/php-cs-fixer": "^3.34",
         "justinrainbow/json-schema": "^5.2",
         "phpstan/phpstan": "^2.4",
         "phpstan/phpstan-symfony": "^2.1",

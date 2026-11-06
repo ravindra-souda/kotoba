@@ -63,8 +63,8 @@ final class WithInflectionsFilter extends AbstractFilter
         }
 
         $value = trim($value);
-        $regexp = 'kanji' === $property ?
-            new Regex($value) : new Regex("^{$value}");
+        $regexp = 'kanji' === $property
+            ? new Regex($value) : new Regex("^{$value}");
 
         $aggregationBuilder
             ->match()

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\EventListener;
 
 use App\Document\AbstractKotobaDocument as Doc;
+use Cocur\Slugify\Slugify;
+use Cocur\Slugify\SlugifyInterface;
 use Doctrine\Bundle\MongoDBBundle\Attribute\AsDocumentListener;
 use Doctrine\ODM\MongoDB\Event\LifecycleEventArgs;
 use Doctrine\ODM\MongoDB\Events;
@@ -15,9 +17,9 @@ class PreUpdateListener
     use Trait\SlugifyCodeTrait;
 
     public function __construct(
-        \Cocur\Slugify\SlugifyInterface $slugify,
+        SlugifyInterface $slugify,
     ) {
-        /** @var \Cocur\Slugify\Slugify $slugify */
+        /** @var Slugify $slugify */
         $this->slugify = $slugify;
     }
 

@@ -69,11 +69,11 @@ final class WithBikagoFilter extends AbstractFilter
         }
         $valueWithoutBikago = substr($value, strlen($bikago ?? ''));
 
-        $regexp = 'hiragana' === $property ?
-            new Regex("^{$value}") : new Regex($value);
+        $regexp = 'hiragana' === $property
+            ? new Regex("^{$value}") : new Regex($value);
 
-        $regexpWithoutBikago = 'hiragana' === $property ?
-            new Regex("^{$valueWithoutBikago}")
+        $regexpWithoutBikago = 'hiragana' === $property
+            ? new Regex("^{$valueWithoutBikago}")
             : new Regex($valueWithoutBikago);
 
         $aggregationBuilder

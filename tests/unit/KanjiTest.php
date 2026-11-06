@@ -13,6 +13,16 @@ use PHPUnit\Framework\TestCase;
 class KanjiTest extends TestCase
 {
     /**
+     * @dataProvider isValidKanjiProvider
+     */
+    public function testIsValidKanji(
+        ?string $string,
+        bool $expected,
+    ): void {
+        $this->assertSame($expected, Noun::isValidKanji($string));
+    }
+
+    /**
      * @return array<array<null|bool|string>>
      */
     public function isValidKanjiProvider(): array
@@ -34,17 +44,5 @@ class KanjiTest extends TestCase
             'false_both_bikago_おご_and_kanji' => ['おご飯', false],
             'false_both_bikago_ごお_and_kanji' => ['ごお飯', false],
         ];
-    }
-
-    /**
-     * @dataProvider isValidKanjiProvider
-     *
-     * @param ?string $string
-     */
-    public function testIsValidKanji(
-        ?string $string,
-        bool $expected,
-    ): void {
-        $this->assertSame($expected, Noun::isValidKanji($string));
     }
 }

@@ -13,6 +13,28 @@ use PHPUnit\Framework\TestCase;
 class AdjectiveTest extends TestCase
 {
     /**
+     * @dataProvider conjugateValidProvider
+     *
+     * @param array<mixed> $params
+     * @param array<mixed> $expected
+     */
+    public function testValidConjugate(
+        array $params,
+        array $expected,
+    ): void {
+        $adjective = new Adjective();
+        $adjective
+            ->setHiragana($params['hiragana'] ?? null)
+            ->setKatakana($params['katakana'] ?? null)
+            ->setKanji($params['kanji'] ?? null)
+            ->setGroup($params['group'])
+            ->conjugate()
+        ;
+
+        $this->assertSame($expected, $adjective->getInflections());
+    }
+
+    /**
      * @return array<array<array<mixed>>>
      */
     public function conjugateValidProvider(): array
@@ -119,25 +141,24 @@ class AdjectiveTest extends TestCase
     }
 
     /**
-     * @dataProvider conjugateValidProvider
+     * @dataProvider conjugateInvalidProvider
      *
-     * @param array<mixed> $params
-     * @param array<mixed> $expected
+     * @param array<string> $params
      */
-    public function testValidConjugate(
+    public function testInvalidConjugate(
         array $params,
-        array $expected,
+        string $errMessage,
     ): void {
+        $this->expectException(Exception::class);
+        $this->expectExceptionMessage($errMessage);
+
         $adjective = new Adjective();
         $adjective
             ->setHiragana($params['hiragana'] ?? null)
-            ->setKatakana($params['katakana'] ?? null)
             ->setKanji($params['kanji'] ?? null)
             ->setGroup($params['group'])
             ->conjugate()
         ;
-
-        $this->assertSame($expected, $adjective->getInflections());
     }
 
     /**
@@ -169,24 +190,21 @@ class AdjectiveTest extends TestCase
     }
 
     /**
-     * @dataProvider conjugateInvalidProvider
+     * @dataProvider isValidGroupProvider
      *
      * @param array<string> $params
      */
-    public function testInvalidConjugate(
-        array $params,
-        string $errMessage,
-    ): void {
-        $this->expectException(Exception::class);
-        $this->expectExceptionMessage($errMessage);
-
+    public function testIsValidGroup(array $params, int $isValidGroup): void
+    {
         $adjective = new Adjective();
         $adjective
             ->setHiragana($params['hiragana'] ?? null)
+            ->setKatakana($params['katakana'] ?? null)
             ->setKanji($params['kanji'] ?? null)
             ->setGroup($params['group'])
-            ->conjugate()
         ;
+
+        $this->assertSame($isValidGroup, $adjective->isValidGroup());
     }
 
     /**
@@ -254,23 +272,5 @@ class AdjectiveTest extends TestCase
                 ], 2,
             ],
         ];
-    }
-
-    /**
-     * @dataProvider isValidGroupProvider
-     *
-     * @param array<string> $params
-     */
-    public function testIsValidGroup(array $params, int $isValidGroup): void
-    {
-        $adjective = new Adjective();
-        $adjective
-            ->setHiragana($params['hiragana'] ?? null)
-            ->setKatakana($params['katakana'] ?? null)
-            ->setKanji($params['kanji'] ?? null)
-            ->setGroup($params['group'])
-        ;
-
-        $this->assertSame($isValidGroup, $adjective->isValidGroup());
     }
 }

@@ -166,8 +166,8 @@ class AdjectivesGetTest extends ApiTestCase
         );
         array_walk(
             $fixtures,
-            fn (&$fixture) => $fixture['romaji'] =
-                'pagination'.Adjective::toRomaji(
+            fn (&$fixture) => $fixture['romaji']
+                = 'pagination'.Adjective::toRomaji(
                     $fixture['hiragana'] ?? $fixture['katakana']
                 )
         );
@@ -181,6 +181,34 @@ class AdjectivesGetTest extends ApiTestCase
             static::assertResponseStatusCodeSame(201);
             static::assertMatchesResourceItemJsonSchema(Adjective::class);
         }
+    }
+
+    /**
+     * @dataProvider searchAdjectiveProvider
+     *
+     * @param list<AdjectiveType> $expected
+     */
+    public function testAdjectivesGetSearch(
+        string $url,
+        array $expected,
+    ): void {
+        $response = static::createClient()->request(
+            'GET',
+            '/api/cards/adjectives'.$url,
+        );
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertResponseHeaderSame(
+            'content-type',
+            'application/ld+json; charset=utf-8'
+        );
+        $content = json_decode($response->getContent(), true);
+
+        $this->assertSame(count($expected), $content['hydra:totalItems']);
+        $this->assertArraySubset(
+            array_slice($expected, 0, $this->getItemsPerPage()),
+            $content['hydra:member']
+        );
+        $this->assertMatchesResourceCollectionJsonSchema(Adjective::class);
     }
 
     /**
@@ -254,9 +282,9 @@ class AdjectivesGetTest extends ApiTestCase
                 'expected' => [],
             ],
             'meaning' => [
-                'url' => '?meaning[lang]=en'.
-                    '&meaning[search]=search-me'.
-                    '&romaji=pagination&order[romaji]=asc',
+                'url' => '?meaning[lang]=en'
+                    .'&meaning[search]=search-me'
+                    .'&romaji=pagination&order[romaji]=asc',
                 'expected' => [
                     self::GET_SEARCH_FIXTURES['kanji_2'],
                     self::GET_SORT_FIXTURES['search_and_sort'][1],
@@ -276,8 +304,8 @@ class AdjectivesGetTest extends ApiTestCase
                 ],
             ],
             'meaning_lang_unknown' => [
-                'url' => '?meaning[lang]=dummy'.
-                    '&meaning[search]=round&romaji=paginationma',
+                'url' => '?meaning[lang]=dummy'
+                    .'&meaning[search]=round&romaji=paginationma',
                 'expected' => [],
             ],
             'meaning_lang_missing' => [
@@ -335,11 +363,11 @@ class AdjectivesGetTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider searchAdjectiveProvider
+     * @dataProvider sortAdjectiveProvider
      *
      * @param list<AdjectiveType> $expected
      */
-    public function testAdjectivesGetSearch(
+    public function testAdjectivesGetSort(
         string $url,
         array $expected,
     ): void {
@@ -347,6 +375,7 @@ class AdjectivesGetTest extends ApiTestCase
             'GET',
             '/api/cards/adjectives'.$url,
         );
+
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
             'content-type',
@@ -355,10 +384,15 @@ class AdjectivesGetTest extends ApiTestCase
         $content = json_decode($response->getContent(), true);
 
         $this->assertSame(count($expected), $content['hydra:totalItems']);
-        $this->assertArraySubset(
-            array_slice($expected, 0, $this->getItemsPerPage()),
-            $content['hydra:member']
-        );
+        for ($i = 0; $i < count($expected); ++$i) {
+            if ($i >= $this->getItemsPerPage()) {
+                break;
+            }
+            $this->assertArraySubset(
+                $expected[$i],
+                $content['hydra:member'][$i]
+            );
+        }
         $this->assertMatchesResourceCollectionJsonSchema(Adjective::class);
     }
 
@@ -417,46 +451,12 @@ class AdjectivesGetTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @dataProvider sortAdjectiveProvider
-     *
-     * @param list<AdjectiveType> $expected
-     */
-    public function testAdjectivesGetSort(
-        string $url,
-        array $expected,
-    ): void {
-        $response = static::createClient()->request(
-            'GET',
-            '/api/cards/adjectives'.$url,
-        );
-
-        $this->assertResponseStatusCodeSame(200);
-        $this->assertResponseHeaderSame(
-            'content-type',
-            'application/ld+json; charset=utf-8'
-        );
-        $content = json_decode($response->getContent(), true);
-
-        $this->assertSame(count($expected), $content['hydra:totalItems']);
-        for ($i = 0; $i < count($expected); ++$i) {
-            if ($i >= $this->getItemsPerPage()) {
-                break;
-            }
-            $this->assertArraySubset(
-                $expected[$i],
-                $content['hydra:member'][$i]
-            );
-        }
-        $this->assertMatchesResourceCollectionJsonSchema(Adjective::class);
-    }
-
     public function testAdjectivesGetOneAdjective(): string
     {
         $response = static::createClient()->request(
             'GET',
-            'api/cards/adjectives?kanji='.
-            self::GET_SORT_FIXTURES['search_and_sort'][0]['kanji']
+            'api/cards/adjectives?kanji='
+            .self::GET_SORT_FIXTURES['search_and_sort'][0]['kanji']
         );
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
@@ -510,16 +510,6 @@ class AdjectivesGetTest extends ApiTestCase
     }
 
     /**
-     * @return array<array<string>>
-     */
-    public function emptyCollectionProvider(): array
-    {
-        return [
-            'field' => ['?romaji=dummy'],
-        ];
-    }
-
-    /**
      * @dataProvider emptyCollectionProvider
      */
     public function testAdjectivesGetEmptyCollection(string $url): void
@@ -538,6 +528,16 @@ class AdjectivesGetTest extends ApiTestCase
             '@type' => 'hydra:Collection',
             'hydra:totalItems' => 0,
         ]);
+    }
+
+    /**
+     * @return array<array<string>>
+     */
+    public function emptyCollectionProvider(): array
+    {
+        return [
+            'field' => ['?romaji=dummy'],
+        ];
     }
 
     public function testAdjectivesGetPagination(): void

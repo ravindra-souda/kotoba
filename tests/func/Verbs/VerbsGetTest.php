@@ -100,8 +100,8 @@ class VerbsGetTest extends ApiTestCase
         array_walk(
             $fixtures,
             fn (&$fixture) => $fixture['romaji'] ??=
-                'pagination'.
-                Verb::toRomaji($fixture['hiragana'])
+                'pagination'
+                .Verb::toRomaji($fixture['hiragana'])
         );
         foreach ($fixtures as $payload) {
             static::createClient()->request(
@@ -113,6 +113,34 @@ class VerbsGetTest extends ApiTestCase
             static::assertResponseStatusCodeSame(201);
             static::assertMatchesResourceItemJsonSchema(Verb::class);
         }
+    }
+
+    /**
+     * @dataProvider searchVerbsProvider
+     *
+     * @param list<VerbType> $expected
+     */
+    public function testVerbsGetSearch(
+        string $url,
+        array $expected,
+    ): void {
+        $response = static::createClient()->request(
+            'GET',
+            '/api/cards/verbs'.$url,
+        );
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertResponseHeaderSame(
+            'content-type',
+            'application/ld+json; charset=utf-8'
+        );
+        $content = json_decode($response->getContent(), true);
+
+        $this->assertSame(count($expected), $content['hydra:totalItems']);
+        $this->assertArraySubset(
+            array_slice($expected, 0, $this->getItemsPerPage()),
+            $content['hydra:member']
+        );
+        $this->assertMatchesResourceCollectionJsonSchema(Verb::class);
     }
 
     /**
@@ -176,29 +204,29 @@ class VerbsGetTest extends ApiTestCase
                 ],
             ],
             'meaning' => [
-                'url' => '?meaning[lang]=en'.
-                    '&meaning[search]=to close up&romaji=pagination',
+                'url' => '?meaning[lang]=en'
+                    .'&meaning[search]=to close up&romaji=pagination',
                 'expected' => [
                     self::GET_SEARCH_FIXTURES['meaning'],
                 ],
             ],
             'meaning_insensitive' => [
-                'url' => '?meaning[lang]=en'.
-                    '&meaning[search]=TO Be sHuT&romaji=pagination',
+                'url' => '?meaning[lang]=en'
+                    .'&meaning[search]=TO Be sHuT&romaji=pagination',
                 'expected' => [
                     self::GET_SEARCH_FIXTURES['kanji'],
                 ],
             ],
             'meaning_lang' => [
-                'url' => '?meaning[lang]=fr'.
-                    '&meaning[search]=être fermé&romaji=pagination',
+                'url' => '?meaning[lang]=fr'
+                    .'&meaning[search]=être fermé&romaji=pagination',
                 'expected' => [
                     self::GET_SEARCH_FIXTURES['kanji'],
                 ],
             ],
             'meaning_lang_unknown' => [
-                'url' => '?meaning[lang]=dummy'.
-                    '&meaning[search]=to open&romaji=pagination',
+                'url' => '?meaning[lang]=dummy'
+                    .'&meaning[search]=to open&romaji=pagination',
                 'expected' => [],
             ],
             'meaning_lang_missing' => [
@@ -244,11 +272,11 @@ class VerbsGetTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider searchVerbsProvider
+     * @dataProvider sortVerbsProvider
      *
      * @param list<VerbType> $expected
      */
-    public function testVerbsGetSearch(
+    public function testVerbsGetSort(
         string $url,
         array $expected,
     ): void {
@@ -256,6 +284,7 @@ class VerbsGetTest extends ApiTestCase
             'GET',
             '/api/cards/verbs'.$url,
         );
+
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
             'content-type',
@@ -264,10 +293,15 @@ class VerbsGetTest extends ApiTestCase
         $content = json_decode($response->getContent(), true);
 
         $this->assertSame(count($expected), $content['hydra:totalItems']);
-        $this->assertArraySubset(
-            array_slice($expected, 0, $this->getItemsPerPage()),
-            $content['hydra:member']
-        );
+        for ($i = 0; $i < count($expected); ++$i) {
+            if ($i >= $this->getItemsPerPage()) {
+                break;
+            }
+            $this->assertArraySubset(
+                $expected[$i],
+                $content['hydra:member'][$i]
+            );
+        }
         $this->assertMatchesResourceCollectionJsonSchema(Verb::class);
     }
 
@@ -313,46 +347,12 @@ class VerbsGetTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @dataProvider sortVerbsProvider
-     *
-     * @param list<VerbType> $expected
-     */
-    public function testVerbsGetSort(
-        string $url,
-        array $expected,
-    ): void {
-        $response = static::createClient()->request(
-            'GET',
-            '/api/cards/verbs'.$url,
-        );
-
-        $this->assertResponseStatusCodeSame(200);
-        $this->assertResponseHeaderSame(
-            'content-type',
-            'application/ld+json; charset=utf-8'
-        );
-        $content = json_decode($response->getContent(), true);
-
-        $this->assertSame(count($expected), $content['hydra:totalItems']);
-        for ($i = 0; $i < count($expected); ++$i) {
-            if ($i >= $this->getItemsPerPage()) {
-                break;
-            }
-            $this->assertArraySubset(
-                $expected[$i],
-                $content['hydra:member'][$i]
-            );
-        }
-        $this->assertMatchesResourceCollectionJsonSchema(Verb::class);
-    }
-
     public function testVerbsGetOneVerb(): string
     {
         $response = static::createClient()->request(
             'GET',
-            'api/cards/verbs?katakana='.
-            self::GET_SEARCH_FIXTURES['katakana_2']['katakana']
+            'api/cards/verbs?katakana='
+            .self::GET_SEARCH_FIXTURES['katakana_2']['katakana']
         );
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
@@ -406,16 +406,6 @@ class VerbsGetTest extends ApiTestCase
     }
 
     /**
-     * @return array<array<string>>
-     */
-    public function emptyCollectionProvider(): array
-    {
-        return [
-            'field' => ['?romaji=dummy'],
-        ];
-    }
-
-    /**
      * @dataProvider emptyCollectionProvider
      */
     public function testVerbsGetEmptyCollection(string $url): void
@@ -434,6 +424,16 @@ class VerbsGetTest extends ApiTestCase
             '@type' => 'hydra:Collection',
             'hydra:totalItems' => 0,
         ]);
+    }
+
+    /**
+     * @return array<array<string>>
+     */
+    public function emptyCollectionProvider(): array
+    {
+        return [
+            'field' => ['?romaji=dummy'],
+        ];
     }
 
     public function testVerbsGetPagination(): void
@@ -457,8 +457,8 @@ class VerbsGetTest extends ApiTestCase
             'hydra:view' => [
                 '@type' => 'hydra:PartialCollectionView',
                 'hydra:first' => '/api/cards/verbs?romaji=pagination&page=1',
-                'hydra:last' => '/api/cards/verbs?romaji=pagination&page='.
-                    $lastPage,
+                'hydra:last' => '/api/cards/verbs?romaji=pagination&page='
+                    .$lastPage,
                 'hydra:next' => '/api/cards/verbs?romaji=pagination&page=2',
             ],
         ]);

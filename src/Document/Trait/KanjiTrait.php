@@ -14,9 +14,9 @@ trait KanjiTrait
 {
     public const KANJI_MAXLENGTH = 10;
 
-    public const VALIDATION_ERR_KANJI =
-        'must be written using only kanji '.
-        'with optional hiragana ending (okurigana)';
+    public const VALIDATION_ERR_KANJI
+        = 'must be written using only kanji '
+        .'with optional hiragana ending (okurigana)';
 
     /** Must be written using only kanji or kanji with hiragana ending */
     #[Assert\Length(

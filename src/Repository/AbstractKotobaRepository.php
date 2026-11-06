@@ -26,7 +26,7 @@ abstract class AbstractKotobaRepository extends ServiceDocumentRepository
      */
     public function getNextIncrement(string $class): int
     {
-        /** @var \App\Document\Deck $doc */
+        /** @var Deck $doc */
         $doc = $this->findOneBy([], ['increment' => 'DESC']);
         if (!$doc instanceof $class) {
             return 1;
