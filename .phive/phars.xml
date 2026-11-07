@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phive xmlns="https://phar.io/phive">
   <phar name="php-cs-fixer" version="^3.95.33" installed="3.95.33" location="./tools/php-cs-fixer" copy="true"/>
+  <phar name="captainhook" version="^5.29.4" installed="5.29.4" location="./tools/captainhook.phar" copy="true"/>
 </phive>

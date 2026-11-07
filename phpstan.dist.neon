@@ -6,6 +6,8 @@ parameters:
         - public/
         - src/
         - tests/
+    bootstrapFiles:
+        - phar://%currentWorkingDirectory%/tools/captainhook.phar/vendor/autoload.php
 includes:
     - vendor/phpstan/phpstan-symfony/extension.neon
     - vendor/phpstan/phpstan-symfony/rules.neon

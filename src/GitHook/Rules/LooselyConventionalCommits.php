@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\GitHook\Rules;
 
 use CaptainHook\App\Hook\Message\Rule;
-use SebastianFeldmann\Git\CommitMessage;
+use CaptainHook\Phar\SebastianFeldmann\Git\CommitMessage;
 
 class LooselyConventionalCommits implements Rule
 {
@@ -32,6 +32,8 @@ class LooselyConventionalCommits implements Rule
     /**
      * Follows loosely Conventional Commits guidelines.
      * https://www.conventionalcommits.org/en/v1.0.0/.
+     *
+     * @param CommitMessage $message A commit message like 'build: bump captainhook'
      */
     public function pass(CommitMessage $message): bool
     {

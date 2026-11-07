@@ -33,11 +33,11 @@ Ce script lance successivement :
 # Démarrage des containers
 docker compose up -d
 
-# Installation des dépendances
-docker compose exec app composer i
-
 # Installation des dépendances dev
 docker compose exec app phive install
+
+# Installation des dépendances
+docker compose exec app composer i
 ```
 
 #### Wrappers
