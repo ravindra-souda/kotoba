@@ -341,7 +341,7 @@ class AdjectivesPostTest extends ApiTestCase
         $provider = [];
 
         foreach (self::POST_COMPLETE_VALID_ADJECTIVES as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_ADJECTIVES[$key] ?? $value;
+            $expected = self::POST_COMPLETE_EXPECTED_ADJECTIVES[$key];
             $provider[$key] = [$value, $expected];
         }
 

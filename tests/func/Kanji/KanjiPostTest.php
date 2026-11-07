@@ -323,7 +323,7 @@ class KanjiPostTest extends ApiTestCase
         $provider = [];
 
         foreach (self::POST_COMPLETE_VALID_KANJI as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_KANJI[$key] ?? $value;
+            $expected = self::POST_COMPLETE_EXPECTED_KANJI[$key];
             $provider[$key] = [$value, ...$expected];
         }
 

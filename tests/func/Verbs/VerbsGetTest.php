@@ -101,9 +101,7 @@ class VerbsGetTest extends ApiTestCase
             $fixtures,
             fn (&$fixture) => $fixture['romaji'] ??=
                 'pagination'
-                .Verb::toRomaji(
-                    $fixture['hiragana'] ?? $fixture['katakana'] ?? ''
-                )
+                .Verb::toRomaji($fixture['hiragana'])
         );
         foreach ($fixtures as $payload) {
             static::createClient()->request(
