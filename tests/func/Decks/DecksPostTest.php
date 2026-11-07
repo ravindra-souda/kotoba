@@ -349,36 +349,6 @@ class DecksPostTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array<DeckType|string>>
-     */
-    public function validDeckProvider(): array
-    {
-        return [
-            'complete_deck' => [
-                self::POST_COMPLETE_VALID_DECK,
-                'specific',
-                self::POST_COMPLETE_EXPECTED_DECK,
-                'specific_sorted',
-                'my-first-ten-animals',
-            ],
-            'minimal_deck' => [
-                self::POST_MINIMAL_VALID_DECK,
-                'any',
-                self::POST_MINIMAL_VALID_DECK,
-                'any_sorted',
-                'numbers',
-            ],
-            'dedup_deck' => [
-                self::POST_DEDUP_CARDS_DECK,
-                'dedup',
-                self::POST_DEDUP_CARDS_DECK,
-                'any_sorted',
-                'catch-all',
-            ],
-        ];
-    }
-
-    /**
      * @dataProvider validDeckProvider
      *
      * @param DeckType $payload
@@ -391,8 +361,8 @@ class DecksPostTest extends ApiTestCase
         string $expectedCardsKey,
         string $code
     ): void {
-        $payload['cards'] =
-            self::$decksWithAssociations[$payloadCardsKey]['cards'];
+        $payload['cards']
+            = self::$decksWithAssociations[$payloadCardsKey]['cards'];
         $iris = self::$decksWithAssociations[$expectedCardsKey]['cards'];
         $expected['cards'] = $this->getCardsFromIri($iris);
 
@@ -422,6 +392,36 @@ class DecksPostTest extends ApiTestCase
             '/\d+-'.$code.'/',
             $content['code']
         );
+    }
+
+    /**
+     * @return array<string,array<DeckType|string>>
+     */
+    public function validDeckProvider(): array
+    {
+        return [
+            'complete_deck' => [
+                self::POST_COMPLETE_VALID_DECK,
+                'specific',
+                self::POST_COMPLETE_EXPECTED_DECK,
+                'specific_sorted',
+                'my-first-ten-animals',
+            ],
+            'minimal_deck' => [
+                self::POST_MINIMAL_VALID_DECK,
+                'any',
+                self::POST_MINIMAL_VALID_DECK,
+                'any_sorted',
+                'numbers',
+            ],
+            'dedup_deck' => [
+                self::POST_DEDUP_CARDS_DECK,
+                'dedup',
+                self::POST_DEDUP_CARDS_DECK,
+                'any_sorted',
+                'catch-all',
+            ],
+        ];
     }
 
     public function testDecksAssociationsCardRemoval(): void
@@ -484,14 +484,6 @@ class DecksPostTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array<DeckType|string>>
-     */
-    public function invalidDeckProvider(): array
-    {
-        return $this->buildPostProvider(self::POST_INVALID_DECKS);
-    }
-
-    /**
      * @dataProvider invalidDeckProvider
      *
      * @param DeckType $payload
@@ -530,6 +522,14 @@ class DecksPostTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<DeckType|string>>
+     */
+    public function invalidDeckProvider(): array
+    {
+        return $this->buildPostProvider(self::POST_INVALID_DECKS);
     }
 
     public function testDecksPostInvalidAssociations(): void
@@ -657,8 +657,8 @@ class DecksPostTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(200);
 
         $content = json_decode($response->getContent(), true);
-        $contentDeckIris =
-            array_map(fn ($deck) => $deck['@id'], $content['decks']);
+        $contentDeckIris
+            = array_map(fn ($deck) => $deck['@id'], $content['decks']);
 
         $this->assertSame(Deck::sortByIri($deckIris), $contentDeckIris);
 
@@ -677,8 +677,8 @@ class DecksPostTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(200);
 
         $card = json_decode($response->getContent(), true);
-        $contentDeckIris =
-            array_map(fn ($deck) => $deck['@id'], $card['decks']);
+        $contentDeckIris
+            = array_map(fn ($deck) => $deck['@id'], $card['decks']);
 
         $this->assertNotContains($deckToDelete, $contentDeckIris);
         unset($deckIris[0]);

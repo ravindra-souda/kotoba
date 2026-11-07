@@ -10,14 +10,14 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 abstract class AbstractKotobaDocument
 {
-    public const VALIDATION_ERR_EMPTY =
-        'cannot be left empty';
+    public const VALIDATION_ERR_EMPTY
+        = 'cannot be left empty';
 
-    public const VALIDATION_ERR_MAXLENGTH =
-        'cannot not be longer than {{ limit }} characters';
+    public const VALIDATION_ERR_MAXLENGTH
+        = 'cannot not be longer than {{ limit }} characters';
 
-    public const VALIDATION_ERR_ENUM =
-        'must be one of these: {{ choices }}';
+    public const VALIDATION_ERR_ENUM
+        = 'must be one of these: {{ choices }}';
 
     /** Slugified by the API from reference field */
     #[ApiProperty(identifier: true)]
@@ -76,10 +76,10 @@ abstract class AbstractKotobaDocument
      */
     final public static function formatMsg(
         string $message,
-        int|string|array $value
+        array|int|string $value
     ): string {
-        $replacement = (is_array($value)) ?
-            '"'.implode('", "', $value).'"' : (string) $value;
+        $replacement = (is_array($value))
+            ? '"'.implode('", "', $value).'"' : (string) $value;
 
         $message = preg_replace('/{{ [a-z]+ }}/i', $replacement, $message, 1);
 
@@ -181,7 +181,7 @@ abstract class AbstractKotobaDocument
      */
     final protected function setLowerAndTrimmedOrNull(
         string $prop,
-        string|array|null $value,
+        array|string|null $value,
         bool $nullable = true,
     ): static {
         if (!property_exists($this, $prop)) {

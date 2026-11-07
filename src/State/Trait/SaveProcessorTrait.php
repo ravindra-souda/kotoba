@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\State\Trait;
 
+use App\Repository\DeckRepository;
 use Cocur\Slugify\Slugify;
 
 trait SaveProcessorTrait
@@ -13,7 +14,7 @@ trait SaveProcessorTrait
     private function slugifyCode(mixed $data): void
     {
         try {
-            /** @var \App\Repository\DeckRepository<object> $repo */
+            /** @var DeckRepository<object> $repo */
             $repo = $this->repository;
 
             /** @var class-string $className */

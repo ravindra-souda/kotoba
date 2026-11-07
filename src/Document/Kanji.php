@@ -44,19 +44,19 @@ class Kanji extends Card
     use Trait\MeaningTrait;
     use Trait\Script\ScriptTrait;
 
-    public const VALIDATION_ERR_KANJI =
-        'must be written using exactly one kanji';
+    public const VALIDATION_ERR_KANJI
+        = 'must be written using exactly one kanji';
 
-    public const VALIDATION_ERR_ONYOMI =
-        'must be written using only lowercase roman or katakana characters, '.
-        'will be converted to katakana by the API';
+    public const VALIDATION_ERR_ONYOMI
+        = 'must be written using only lowercase roman or katakana characters, '
+        .'will be converted to katakana by the API';
 
-    public const VALIDATION_ERR_KUNYOMI =
-        'must be written using only lowercase roman or hiragana characters, '.
-        'will be converted to hiragana by the API';
+    public const VALIDATION_ERR_KUNYOMI
+        = 'must be written using only lowercase roman or hiragana characters, '
+        .'will be converted to hiragana by the API';
 
-    public const VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI =
-        'either kunyomi or onyomi must be filled';
+    public const VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI
+        = 'either kunyomi or onyomi must be filled';
 
     /** Must be written using only kanji */
     #[Assert\NotBlank(message: Card::VALIDATION_ERR_EMPTY)]

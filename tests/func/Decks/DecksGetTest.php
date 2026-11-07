@@ -126,27 +126,6 @@ class DecksGetTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array{url:string,expected:DeckType}>
-     */
-    public function searchDeckProvider(): array
-    {
-        return [
-            'title' => [
-                'url' => '?title=rch me',
-                'expected' => self::GET_SEARCH_FIXTURES['title'],
-            ],
-            'description' => [
-                'url' => '?description=rCh Me',
-                'expected' => self::GET_SEARCH_FIXTURES['description'],
-            ],
-            'type' => [
-                'url' => '?type=nouns',
-                'expected' => self::GET_SEARCH_FIXTURES['type'],
-            ],
-        ];
-    }
-
-    /**
      * @dataProvider searchDeckProvider
      *
      * @param DeckType $expected
@@ -172,53 +151,22 @@ class DecksGetTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array{url:string,expected:list<DeckType>}>
+     * @return array<string,array{url:string,expected:DeckType}>
      */
-    public function sortDeckProvider(): array
+    public function searchDeckProvider(): array
     {
         return [
-            'order_asc' => [
-                'url' => '?title=title_sort&order[title]=asc',
-                'expected' => [
-                    self::GET_SORT_FIXTURES['title_asc'][0],
-                    self::GET_SORT_FIXTURES['title_asc'][1],
-                    self::GET_SORT_FIXTURES['title_asc'][2],
-                ],
+            'title' => [
+                'url' => '?title=rch me',
+                'expected' => self::GET_SEARCH_FIXTURES['title'],
             ],
-            'order_desc' => [
-                'url' => '?title=desc&order[description]=desc',
-                'expected' => [
-                    self::GET_SORT_FIXTURES['description_desc'][2],
-                    self::GET_SORT_FIXTURES['description_desc'][1],
-                    self::GET_SORT_FIXTURES['description_desc'][0],
-                ],
+            'description' => [
+                'url' => '?description=rCh Me',
+                'expected' => self::GET_SEARCH_FIXTURES['description'],
             ],
-            'order_asc_then_desc' => [
-                'url' => '?title=two fields&order[description]=asc'.
-                    '&order[title]=desc',
-                'expected' => [
-                    self::GET_SORT_FIXTURES['description_asc, title_desc'][2],
-                    self::GET_SORT_FIXTURES['description_asc, title_desc'][0],
-                    self::GET_SORT_FIXTURES['description_asc, title_desc'][1],
-                ],
-            ],
-            'search_and_order' => [
-                'url' => '?title=hiRAg&order[description]=asc'.
-                    '&order[title]=desc',
-                'expected' => [
-                    self::GET_SORT_FIXTURES['search and sort'][2],
-                    self::GET_SORT_FIXTURES['search and sort'][1],
-                    self::GET_SORT_FIXTURES['search and sort'][0],
-                ],
-            ],
-            'enum_and_order' => [
-                'url' => '?type[]=nouns&type[]=kana&order[title]=desc',
-                'expected' => [
-                    self::GET_SEARCH_FIXTURES['type'],
-                    self::GET_SORT_FIXTURES['search and sort'][2],
-                    self::GET_SORT_FIXTURES['search and sort'][1],
-                    self::GET_SORT_FIXTURES['search and sort'][0],
-                ],
+            'type' => [
+                'url' => '?type=nouns',
+                'expected' => self::GET_SEARCH_FIXTURES['type'],
             ],
         ];
     }
@@ -254,12 +202,64 @@ class DecksGetTest extends ApiTestCase
         $this->assertMatchesResourceCollectionJsonSchema(Deck::class);
     }
 
+    /**
+     * @return array<string,array{url:string,expected:list<DeckType>}>
+     */
+    public function sortDeckProvider(): array
+    {
+        return [
+            'order_asc' => [
+                'url' => '?title=title_sort&order[title]=asc',
+                'expected' => [
+                    self::GET_SORT_FIXTURES['title_asc'][0],
+                    self::GET_SORT_FIXTURES['title_asc'][1],
+                    self::GET_SORT_FIXTURES['title_asc'][2],
+                ],
+            ],
+            'order_desc' => [
+                'url' => '?title=desc&order[description]=desc',
+                'expected' => [
+                    self::GET_SORT_FIXTURES['description_desc'][2],
+                    self::GET_SORT_FIXTURES['description_desc'][1],
+                    self::GET_SORT_FIXTURES['description_desc'][0],
+                ],
+            ],
+            'order_asc_then_desc' => [
+                'url' => '?title=two fields&order[description]=asc'
+                    .'&order[title]=desc',
+                'expected' => [
+                    self::GET_SORT_FIXTURES['description_asc, title_desc'][2],
+                    self::GET_SORT_FIXTURES['description_asc, title_desc'][0],
+                    self::GET_SORT_FIXTURES['description_asc, title_desc'][1],
+                ],
+            ],
+            'search_and_order' => [
+                'url' => '?title=hiRAg&order[description]=asc'
+                    .'&order[title]=desc',
+                'expected' => [
+                    self::GET_SORT_FIXTURES['search and sort'][2],
+                    self::GET_SORT_FIXTURES['search and sort'][1],
+                    self::GET_SORT_FIXTURES['search and sort'][0],
+                ],
+            ],
+            'enum_and_order' => [
+                'url' => '?type[]=nouns&type[]=kana&order[title]=desc',
+                'expected' => [
+                    self::GET_SEARCH_FIXTURES['type'],
+                    self::GET_SORT_FIXTURES['search and sort'][2],
+                    self::GET_SORT_FIXTURES['search and sort'][1],
+                    self::GET_SORT_FIXTURES['search and sort'][0],
+                ],
+            ],
+        ];
+    }
+
     public function testDecksGetOneDeck(): string
     {
         $response = static::createClient()->request(
             'GET',
-            'api/decks?title='.
-            self::GET_SORT_FIXTURES['search and sort'][1]['title']
+            'api/decks?title='
+            .self::GET_SORT_FIXTURES['search and sort'][1]['title']
         );
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
@@ -313,16 +313,6 @@ class DecksGetTest extends ApiTestCase
     }
 
     /**
-     * @return array{field:list<string>,enum:list<string>}
-     */
-    public function emptyCollectionProvider(): array
-    {
-        return [
-            'field' => ['?title=dummy'], 'enum' => ['?type=kan'],
-        ];
-    }
-
-    /**
      * @dataProvider emptyCollectionProvider
      */
     public function testDecksGetEmptyCollection(string $url): void
@@ -341,6 +331,16 @@ class DecksGetTest extends ApiTestCase
             '@type' => 'Collection',
             'totalItems' => 0,
         ]);
+    }
+
+    /**
+     * @return array{field:list<string>,enum:list<string>}
+     */
+    public function emptyCollectionProvider(): array
+    {
+        return [
+            'field' => ['?title=dummy'], 'enum' => ['?type=kan'],
+        ];
     }
 
     public function testDecksGetPagination(): void

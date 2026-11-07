@@ -99,11 +99,11 @@ class KanaPostTest extends ApiTestCase
                 'hiragana' => '',
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.
-                Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'hiragana_written_in_katakana' => [
             'payload' => [
@@ -184,21 +184,6 @@ class KanaPostTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,list<KanaType>>
-     */
-    public function validKanaProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::POST_COMPLETE_VALID_KANA as $key => $payload) {
-            $expected = self::POST_COMPLETE_EXPECTED_KANA[$key] ?? $payload;
-            $provider[$key] = [$payload, array_map('trim', $expected)];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validKanaProvider
      *
      * @param KanaType         $payload
@@ -235,11 +220,18 @@ class KanaPostTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array<KanaType|string>>
+     * @return array<string,list<KanaType>>
      */
-    public function invalidKanaProvider(): array
+    public function validKanaProvider(): array
     {
-        return $this->buildPostProvider(self::POST_INVALID_KANA);
+        $provider = [];
+
+        foreach (self::POST_COMPLETE_VALID_KANA as $key => $payload) {
+            $expected = self::POST_COMPLETE_EXPECTED_KANA[$key] ?? $payload;
+            $provider[$key] = [$payload, array_map('trim', $expected)];
+        }
+
+        return $provider;
     }
 
     /**
@@ -269,5 +261,13 @@ class KanaPostTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<KanaType|string>>
+     */
+    public function invalidKanaProvider(): array
+    {
+        return $this->buildPostProvider(self::POST_INVALID_KANA);
     }
 }

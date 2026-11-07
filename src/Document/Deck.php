@@ -81,14 +81,14 @@ class Deck extends AbstractKotobaDocument
 
     public const ROUTE_PREFIX = '/api/cards/';
 
-    public const VALIDATION_ERR_COLOR =
-        'must be a 8-character hexadecimal color (rgba)';
+    public const VALIDATION_ERR_COLOR
+        = 'must be a 8-character hexadecimal color (rgba)';
 
-    public const VALIDATION_ERR_DUPLICATE =
-        'another Deck with the same title {{ value }} already exists';
+    public const VALIDATION_ERR_DUPLICATE
+        = 'another Deck with the same title {{ value }} already exists';
 
-    public const VALIDATION_ERR_CARDS_ASSOCIATIONS =
-        '{{ cards }} are not the same type as this Deck';
+    public const VALIDATION_ERR_CARDS_ASSOCIATIONS
+        = '{{ cards }} are not the same type as this Deck';
 
     /** Must be unique */
     #[Assert\NotBlank(message: self::VALIDATION_ERR_EMPTY)]
@@ -275,8 +275,8 @@ class Deck extends AbstractKotobaDocument
 
         foreach ($invalidCards as $invalidCard) {
             $class = $invertedCardsClasses[get_class($invalidCard)];
-            $invalidIris[] =
-                self::ROUTE_PREFIX.$class.'/'.$invalidCard->getCode();
+            $invalidIris[]
+                = self::ROUTE_PREFIX.$class.'/'.$invalidCard->getCode();
         }
 
         $errMessage = $this->formatMsg(

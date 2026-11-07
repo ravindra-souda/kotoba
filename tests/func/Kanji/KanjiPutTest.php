@@ -284,41 +284,13 @@ class KanjiPutTest extends ApiTestCase
                 'kunyomi' => [''],
                 'onyomi' => ['     '],
             ],
-            'message' => 'kunyomi: '.
-                Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI.
-                PHP_EOL.
-                'onyomi: '.
-                Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI,
+            'message' => 'kunyomi: '
+                .Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI
+                .PHP_EOL
+                .'onyomi: '
+                .Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI,
         ],
     ];
-
-    /**
-     * @return array<string,array<KanjiType|string>>
-     */
-    public function validKanjiProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::PUT_VALID_KANJI as $key => $payload) {
-            $fixture = self::PUT_FIXTURE_KANJI['default'];
-
-            /** @var KanjiType $payload */
-            $payload = array_merge(
-                $fixture,
-                self::PUT_VALID_KANJI[$key]
-            );
-
-            /** @var KanjiType $expected */
-            $expected = array_merge(
-                $fixture,
-                self::PUT_EXPECTED_KANJI[$key]['doc']
-            );
-            $code = self::PUT_EXPECTED_KANJI[$key]['code'];
-            $provider[$key] = [$fixture, $payload, $expected, $code];
-        }
-
-        return $provider;
-    }
 
     /**
      * @dataProvider validKanjiProvider
@@ -380,12 +352,29 @@ class KanjiPutTest extends ApiTestCase
     /**
      * @return array<string,array<KanjiType|string>>
      */
-    public function invalidKanjiProvider(): array
+    public function validKanjiProvider(): array
     {
-        return $this->buildPutProvider(
-            self::PUT_INVALID_KANJI,
-            self::PUT_FIXTURE_KANJI
-        );
+        $provider = [];
+
+        foreach (self::PUT_VALID_KANJI as $key => $payload) {
+            $fixture = self::PUT_FIXTURE_KANJI['default'];
+
+            /** @var KanjiType $payload */
+            $payload = array_merge(
+                $fixture,
+                self::PUT_VALID_KANJI[$key]
+            );
+
+            /** @var KanjiType $expected */
+            $expected = array_merge(
+                $fixture,
+                self::PUT_EXPECTED_KANJI[$key]['doc']
+            );
+            $code = self::PUT_EXPECTED_KANJI[$key]['code'];
+            $provider[$key] = [$fixture, $payload, $expected, $code];
+        }
+
+        return $provider;
     }
 
     /**
@@ -435,6 +424,17 @@ class KanjiPutTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<KanjiType|string>>
+     */
+    public function invalidKanjiProvider(): array
+    {
+        return $this->buildPutProvider(
+            self::PUT_INVALID_KANJI,
+            self::PUT_FIXTURE_KANJI
+        );
     }
 
     public function testKanjiPutUnknown(): void

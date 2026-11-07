@@ -181,7 +181,7 @@ trait ScriptTrait
         'romaji' => '*',
     ];
 
-    public static function toHiragana(?string $string): string|null|false
+    public static function toHiragana(?string $string): false|string|null
     {
         if (empty($string)) {
             return null;
@@ -195,7 +195,7 @@ trait ScriptTrait
     public static function toKatakana(
         ?string $string,
         bool $longKatakana = true
-    ): string|null|false {
+    ): false|string|null {
         if (empty($string)) {
             return null;
         }
@@ -205,7 +205,7 @@ trait ScriptTrait
         return self::isKatakana($katakana) ? $katakana : false;
     }
 
-    public static function toRomaji(?string $string): string|null|false
+    public static function toRomaji(?string $string): false|string|null
     {
         if (empty($string)) {
             return null;

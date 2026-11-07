@@ -776,11 +776,11 @@ class VerbsPutTest extends ApiTestCase
                 'hiragana' => '',
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.
-                Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'kanji' => [
             'fixture' => 'irregular',
@@ -938,29 +938,6 @@ class VerbsPutTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,array<string|VerbType>>
-     */
-    public function validVerbsProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::PUT_VALID_VERBS as $key => $value) {
-            ['fixture' => $fixture, 'payload' => $payload] = $value;
-            $fixture = self::PUT_FIXTURE_VERBS[$fixture];
-            $payload = array_merge($fixture, $payload);
-
-            /** @var array<string,mixed> $doc */
-            $doc = self::PUT_EXPECTED_VERBS[$key]['doc'];
-
-            $expected = array_filter($doc, fn ($val) => !is_null($val));
-            $code = self::PUT_EXPECTED_VERBS[$key]['code'];
-            $provider[$key] = [$fixture, $payload, $expected, $code];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validVerbsProvider
      *
      * @param VerbType $fixture
@@ -1020,12 +997,24 @@ class VerbsPutTest extends ApiTestCase
     /**
      * @return array<string,array<string|VerbType>>
      */
-    public function invalidVerbsProvider(): array
+    public function validVerbsProvider(): array
     {
-        return $this->buildPutProvider(
-            self::PUT_INVALID_VERBS,
-            self::PUT_FIXTURE_VERBS
-        );
+        $provider = [];
+
+        foreach (self::PUT_VALID_VERBS as $key => $value) {
+            ['fixture' => $fixture, 'payload' => $payload] = $value;
+            $fixture = self::PUT_FIXTURE_VERBS[$fixture];
+            $payload = array_merge($fixture, $payload);
+
+            /** @var array<string,mixed> $doc */
+            $doc = self::PUT_EXPECTED_VERBS[$key]['doc'];
+
+            $expected = array_filter($doc, fn ($val) => !is_null($val));
+            $code = self::PUT_EXPECTED_VERBS[$key]['code'];
+            $provider[$key] = [$fixture, $payload, $expected, $code];
+        }
+
+        return $provider;
     }
 
     /**
@@ -1075,6 +1064,17 @@ class VerbsPutTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<string|VerbType>>
+     */
+    public function invalidVerbsProvider(): array
+    {
+        return $this->buildPutProvider(
+            self::PUT_INVALID_VERBS,
+            self::PUT_FIXTURE_VERBS
+        );
     }
 
     public function testVerbsPutUnknown(): void

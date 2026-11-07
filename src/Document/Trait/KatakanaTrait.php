@@ -11,9 +11,9 @@ use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 trait KatakanaTrait
 {
-    public const VALIDATION_ERR_KATAKANA =
-        'must be written using only regular katakana '.
-        '(half-width katakana are not allowed)';
+    public const VALIDATION_ERR_KATAKANA
+        = 'must be written using only regular katakana '
+        .'(half-width katakana are not allowed)';
 
     /** Must be written using only katakana or latin
      *  and with at least one katakana */

@@ -12,8 +12,8 @@ trait RomajiTrait
 {
     use Script\ScriptTrait;
 
-    public const VALIDATION_ERR_ROMAJI =
-        'must be written using only roman characters';
+    public const VALIDATION_ERR_ROMAJI
+        = 'must be written using only roman characters';
 
     /** Must be written using only roman characters */
     #[Assert\Regex(

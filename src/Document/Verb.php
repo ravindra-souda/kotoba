@@ -87,17 +87,17 @@ class Verb extends Card
 
     public const VALIDATION_ERR_ICHIDAN = 'Ichidan verbs must end with a る';
 
-    public const VALIDATION_ERR_GODAN =
-        'Godan verbs must end with one of these: {{ validGodanEndings }}';
+    public const VALIDATION_ERR_GODAN
+        = 'Godan verbs must end with one of these: {{ validGodanEndings }}';
 
-    public const VALIDATION_ERR_IRREGULAR =
-        'Irregular verbs can only be one of these: {{ irregularVerbs }}';
+    public const VALIDATION_ERR_IRREGULAR
+        = 'Irregular verbs can only be one of these: {{ irregularVerbs }}';
 
-    public const VALIDATION_ERR_IS_IRREGULAR =
-        '{{ irregularVerbs }} are irregular verbs';
+    public const VALIDATION_ERR_IS_IRREGULAR
+        = '{{ irregularVerbs }} are irregular verbs';
 
-    public const VALIDATION_ERR_DICTIONARY =
-        "Inflections array must have a filled 'dictionary' value";
+    public const VALIDATION_ERR_DICTIONARY
+        = "Inflections array must have a filled 'dictionary' value";
 
     private const VALIDATION_ERR_INFLECTIONS = [
         1 => self::VALIDATION_ERR_ICHIDAN,
@@ -474,8 +474,8 @@ class Verb extends Card
         $inflections = $this->getInflections();
 
         $inflections = array_replace_recursive($autoConjugations, $inflections);
-        $inflections['non-past']['informal']['affirmative'] =
-            $inflections['dictionary'];
+        $inflections['non-past']['informal']['affirmative']
+            = $inflections['dictionary'];
 
         return $this
             ->fixIrregularities($inflections)

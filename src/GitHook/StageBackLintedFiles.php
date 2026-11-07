@@ -25,8 +25,6 @@ class StageBackLintedFiles implements Action, Constrained
     /**
      * Execute the action.
      *
-     * @param \CaptainHook\App\Config\Action $action
-     *
      * @throws \Exception
      */
     public function execute(

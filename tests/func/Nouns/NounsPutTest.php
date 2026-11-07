@@ -180,11 +180,11 @@ class NounsPutTest extends ApiTestCase
                 'hiragana' => '',
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.
-                Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'kanji' => [
             'fixture' => 'default',
@@ -284,35 +284,6 @@ class NounsPutTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,array<NounType|string>>
-     */
-    public function validNounsProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::PUT_VALID_NOUNS as $key => $payload) {
-            $fixture = self::PUT_FIXTURE_NOUNS['default'];
-
-            /** @var NounType $payload */
-            $payload = array_merge(
-                $fixture,
-                self::PUT_VALID_NOUNS[$key]
-            );
-
-            /** @var NounType $expected */
-            $expected = array_merge(
-                $fixture,
-                self::PUT_EXPECTED_NOUNS[$key]['doc']
-            );
-            $expected = array_filter($expected, fn ($val) => !is_null($val));
-            $code = self::PUT_EXPECTED_NOUNS[$key]['code'];
-            $provider[$key] = [$fixture, $payload, $expected, $code];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validNounsProvider
      *
      * @param NounType $fixture
@@ -372,12 +343,30 @@ class NounsPutTest extends ApiTestCase
     /**
      * @return array<string,array<NounType|string>>
      */
-    public function invalidNounsProvider(): array
+    public function validNounsProvider(): array
     {
-        return $this->buildPutProvider(
-            self::PUT_INVALID_NOUNS,
-            self::PUT_FIXTURE_NOUNS
-        );
+        $provider = [];
+
+        foreach (self::PUT_VALID_NOUNS as $key => $payload) {
+            $fixture = self::PUT_FIXTURE_NOUNS['default'];
+
+            /** @var NounType $payload */
+            $payload = array_merge(
+                $fixture,
+                self::PUT_VALID_NOUNS[$key]
+            );
+
+            /** @var NounType $expected */
+            $expected = array_merge(
+                $fixture,
+                self::PUT_EXPECTED_NOUNS[$key]['doc']
+            );
+            $expected = array_filter($expected, fn ($val) => !is_null($val));
+            $code = self::PUT_EXPECTED_NOUNS[$key]['code'];
+            $provider[$key] = [$fixture, $payload, $expected, $code];
+        }
+
+        return $provider;
     }
 
     /**
@@ -427,6 +416,17 @@ class NounsPutTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<NounType|string>>
+     */
+    public function invalidNounsProvider(): array
+    {
+        return $this->buildPutProvider(
+            self::PUT_INVALID_NOUNS,
+            self::PUT_FIXTURE_NOUNS
+        );
     }
 
     public function testNounsPutUnknown(): void

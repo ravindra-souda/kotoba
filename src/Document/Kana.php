@@ -58,11 +58,11 @@ class Kana extends Card
 
     public const ROMAJI_MAXLENGTH = 4;
 
-    public const VALIDATION_ERR_KANA_HIRAGANA =
-        'must be exactly one mora long and written using only hiragana';
+    public const VALIDATION_ERR_KANA_HIRAGANA
+        = 'must be exactly one mora long and written using only hiragana';
 
-    public const VALIDATION_ERR_KANA_KATAKANA =
-        'must be exactly one mora long and written using only katakana';
+    public const VALIDATION_ERR_KANA_KATAKANA
+        = 'must be exactly one mora long and written using only katakana';
 
     // called right before persist, see App\State\SaveProcessor
     public function finalizeTasks(): static
@@ -98,12 +98,12 @@ class Kana extends Card
             return true;
         }
 
-        $excludedCharsFromHiraganaSet =
-            'ぁぃぅぇぉっゃゅょゎゐゑゔゕゖ\x{3099}-\x{309F}';
+        $excludedCharsFromHiraganaSet
+            = 'ぁぃぅぇぉっゃゅょゎゐゑゔゕゖ\x{3099}-\x{309F}';
 
         // any regular sized hiragana preceeded eventually by a chiisai tsu
-        $regularSizedHiraganaRegExp =
-            '/^っ?(?!['.$excludedCharsFromHiraganaSet.'])\p{Hiragana}$/um';
+        $regularSizedHiraganaRegExp
+            = '/^っ?(?!['.$excludedCharsFromHiraganaSet.'])\p{Hiragana}$/um';
 
         // allowed hiragana glides
         $glidesRegExp = '/^[きしちにひみりぎじぢびぴ][ゃゅょ]$/um';
@@ -118,22 +118,22 @@ class Kana extends Card
             return true;
         }
 
-        $excludedCharsFromKatakanaSet =
-            'ァィゥェォッャュョヮヰヱヴヵヶヸヹ'.
-            '\x{3099}-\x{309F}\x{30A0}\x{30FB}\x{30FD}-\x{30FF}'.
+        $excludedCharsFromKatakanaSet
+            = 'ァィゥェォッャュョヮヰヱヴヵヶヸヹ'
+            .'\x{3099}-\x{309F}\x{30A0}\x{30FB}\x{30FD}-\x{30FF}'
             // half-width katakana are also excluded
-            '\x{FF65}-\x{FF9F}';
+            .'\x{FF65}-\x{FF9F}';
 
         // any regular sized katakana preceeded eventually by a chiisai tsu
-        $regularSizedKatakanaRegExp =
-            '/^ッ?(?!['.$excludedCharsFromKatakanaSet.'])\p{Katakana}ー?$/um';
+        $regularSizedKatakanaRegExp
+            = '/^ッ?(?!['.$excludedCharsFromKatakanaSet.'])\p{Katakana}ー?$/um';
 
         // allowed katakana glides
         $glidesRegExp = '/^[キシチニヒミリギジヂビピ][ャュョ]$/um';
 
         // special katakana glides
-        $specialGlidesRegExp =
-            '/^[ヴフツ][ァィェォ]|ウ[ィェォ]|[シジチ]ェ|[トド]ゥ|[テデ]ィ$/um';
+        $specialGlidesRegExp
+            = '/^[ヴフツ][ァィェォ]|ウ[ィェォ]|[シジチ]ェ|[トド]ゥ|[テデ]ィ$/um';
 
         return 1 === preg_match($regularSizedKatakanaRegExp, $string)
             || 1 === preg_match($glidesRegExp, $string)

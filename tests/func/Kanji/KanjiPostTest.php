@@ -200,11 +200,11 @@ class KanjiPostTest extends ApiTestCase
                 'kunyomi' => [''],
                 'onyomi' => [],
             ],
-            'message' => 'kunyomi: '.
-                Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI.
-                PHP_EOL.
-                'onyomi: '.
-                Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI,
+            'message' => 'kunyomi: '
+                .Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI
+                .PHP_EOL
+                .'onyomi: '
+                .Kanji::VALIDATION_ERR_NO_KUNYOMI_NOR_ONYOMI,
         ],
         'kanji_kunyomi_in_katakana' => [
             'payload' => [
@@ -279,21 +279,6 @@ class KanjiPostTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,array<KanjiType|string>>
-     */
-    public function validKanjiProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::POST_COMPLETE_VALID_KANJI as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_KANJI[$key] ?? $value;
-            $provider[$key] = [$value, ...$expected];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validKanjiProvider
      *
      * @param KanjiType $payload
@@ -333,9 +318,16 @@ class KanjiPostTest extends ApiTestCase
     /**
      * @return array<string,array<KanjiType|string>>
      */
-    public function invalidKanjiProvider(): array
+    public function validKanjiProvider(): array
     {
-        return $this->buildPostProvider(self::POST_INVALID_KANJI);
+        $provider = [];
+
+        foreach (self::POST_COMPLETE_VALID_KANJI as $key => $value) {
+            $expected = self::POST_COMPLETE_EXPECTED_KANJI[$key] ?? $value;
+            $provider[$key] = [$value, ...$expected];
+        }
+
+        return $provider;
     }
 
     /**
@@ -365,5 +357,13 @@ class KanjiPostTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<KanjiType|string>>
+     */
+    public function invalidKanjiProvider(): array
+    {
+        return $this->buildPostProvider(self::POST_INVALID_KANJI);
     }
 }

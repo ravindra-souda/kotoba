@@ -26,7 +26,7 @@ class KotobaPathSegmentNameGenerator implements PathSegmentNameGeneratorInterfac
 
         $urlized = $inflector->urlize($name);
 
-        return in_array($urlized, self::SINGULAR_ONLY) ?
-            $urlized : $inflector->pluralize($urlized);
+        return in_array($urlized, self::SINGULAR_ONLY)
+            ? $urlized : $inflector->pluralize($urlized);
     }
 }

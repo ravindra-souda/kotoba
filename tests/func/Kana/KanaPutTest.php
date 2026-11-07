@@ -109,9 +109,9 @@ class KanaPutTest extends ApiTestCase
             'payload' => [
                 'hiragana' => '',
             ],
-            'message' => 'hiragana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'hiragana_excluded' => [
             'fixture' => 'hiragana',
@@ -149,9 +149,9 @@ class KanaPutTest extends ApiTestCase
             'payload' => [
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '.Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'katakana_excluded' => [
             'fixture' => 'katakana',
@@ -200,31 +200,13 @@ class KanaPutTest extends ApiTestCase
                 'hiragana' => '    ',
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.
-                Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Kana::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
     ];
-
-    /**
-     * @return array<string,array<KanaType|string>>
-     */
-    public function validKanaProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::PUT_VALID_KANA as $key => $payload) {
-            $fixture = str_starts_with($key, 'hiragana')
-                ? self::PUT_FIXTURE_KANA['hiragana']
-                : self::PUT_FIXTURE_KANA['katakana'];
-            $expected = self::PUT_EXPECTED_KANA[$key];
-            $provider[$key] = [$fixture, $payload, $expected];
-        }
-
-        return $provider;
-    }
 
     /**
      * @dataProvider validKanaProvider
@@ -286,12 +268,19 @@ class KanaPutTest extends ApiTestCase
     /**
      * @return array<string,array<KanaType|string>>
      */
-    public function invalidKanaProvider(): array
+    public function validKanaProvider(): array
     {
-        return $this->buildPutProvider(
-            self::PUT_INVALID_KANA,
-            self::PUT_FIXTURE_KANA
-        );
+        $provider = [];
+
+        foreach (self::PUT_VALID_KANA as $key => $payload) {
+            $fixture = str_starts_with($key, 'hiragana')
+                ? self::PUT_FIXTURE_KANA['hiragana']
+                : self::PUT_FIXTURE_KANA['katakana'];
+            $expected = self::PUT_EXPECTED_KANA[$key];
+            $provider[$key] = [$fixture, $payload, $expected];
+        }
+
+        return $provider;
     }
 
     /**
@@ -341,6 +330,17 @@ class KanaPutTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<KanaType|string>>
+     */
+    public function invalidKanaProvider(): array
+    {
+        return $this->buildPutProvider(
+            self::PUT_INVALID_KANA,
+            self::PUT_FIXTURE_KANA
+        );
     }
 
     public function testKanaPutUnknown(): void

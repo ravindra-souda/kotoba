@@ -487,6 +487,79 @@ class DecksPutTest extends ApiTestCase
     }
 
     /**
+     * @dataProvider validDeckProvider
+     *
+     * @param DeckType $fixture
+     * @param DeckType $payload
+     * @param DeckType $expected
+     */
+    public function testDecksPutValid(
+        array $fixture,
+        ?string $fixtureCardsKey,
+        array $payload,
+        ?string $payloadCardsKey,
+        array $expected,
+        ?string $expectedCardsKey,
+        string $code
+    ): void {
+        if (null !== $fixtureCardsKey) {
+            $fixture['cards']
+                = self::$decksWithAssociations[$fixtureCardsKey]['cards'];
+        }
+        if (null !== $payloadCardsKey) {
+            $payload['cards']
+                = self::$decksWithAssociations[$payloadCardsKey]['cards'];
+        }
+        if (null !== $expectedCardsKey) {
+            $iris = self::$decksWithAssociations[$expectedCardsKey]['cards'];
+            $expected['cards'] = $this->getCardsFromIri($iris);
+        }
+
+        // setting up fixture
+        $response = static::createClient()->request(
+            'POST',
+            '/api/decks',
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $fixture,
+            ]
+        );
+        $this->assertResponseStatusCodeSame(201);
+        $_id = json_decode($response->getContent(), true)['@id'];
+        $expectedIncrement = strstr(
+            json_decode($response->getContent(), true)['code'],
+            '-',
+            true
+        );
+
+        // actual testing
+        $payload['@id'] = $_id;
+        $response = static::createClient()->request(
+            'PUT',
+            $_id,
+            [
+                'headers' => [
+                    'Content-Type' => 'application/ld+json',
+                ],
+                'json' => $payload,
+            ],
+        );
+
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertResponseHeaderSame(
+            'content-type',
+            'application/ld+json; charset=utf-8'
+        );
+        $this->assertJsonContains($expected);
+        $this->assertMatchesResourceItemJsonSchema(Deck::class);
+
+        $content = json_decode($response->getContent(), true);
+        $this->assertArrayHasKey('updatedAt', $content);
+        $this->assertStringStartsWith(date('Y-m-d'), $content['updatedAt']);
+        $this->assertSame($expectedIncrement.'-'.$code, $content['code']);
+    }
+
+    /**
      * @return array<string,array<null|DeckType|string>>
      */
     public function validDeckProvider(): array
@@ -639,79 +712,6 @@ class DecksPutTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @dataProvider validDeckProvider
-     *
-     * @param DeckType $fixture
-     * @param DeckType $payload
-     * @param DeckType $expected
-     */
-    public function testDecksPutValid(
-        array $fixture,
-        ?string $fixtureCardsKey,
-        array $payload,
-        ?string $payloadCardsKey,
-        array $expected,
-        ?string $expectedCardsKey,
-        string $code
-    ): void {
-        if (null !== $fixtureCardsKey) {
-            $fixture['cards'] =
-                self::$decksWithAssociations[$fixtureCardsKey]['cards'];
-        }
-        if (null !== $payloadCardsKey) {
-            $payload['cards'] =
-                self::$decksWithAssociations[$payloadCardsKey]['cards'];
-        }
-        if (null !== $expectedCardsKey) {
-            $iris = self::$decksWithAssociations[$expectedCardsKey]['cards'];
-            $expected['cards'] = $this->getCardsFromIri($iris);
-        }
-
-        // setting up fixture
-        $response = static::createClient()->request(
-            'POST',
-            '/api/decks',
-            [
-                'headers' => ['Content-Type' => 'application/ld+json'],
-                'json' => $fixture,
-            ]
-        );
-        $this->assertResponseStatusCodeSame(201);
-        $_id = json_decode($response->getContent(), true)['@id'];
-        $expectedIncrement = strstr(
-            json_decode($response->getContent(), true)['code'],
-            '-',
-            true
-        );
-
-        // actual testing
-        $payload['@id'] = $_id;
-        $response = static::createClient()->request(
-            'PUT',
-            $_id,
-            [
-                'headers' => [
-                    'Content-Type' => 'application/ld+json',
-                ],
-                'json' => $payload,
-            ],
-        );
-
-        $this->assertResponseStatusCodeSame(200);
-        $this->assertResponseHeaderSame(
-            'content-type',
-            'application/ld+json; charset=utf-8'
-        );
-        $this->assertJsonContains($expected);
-        $this->assertMatchesResourceItemJsonSchema(Deck::class);
-
-        $content = json_decode($response->getContent(), true);
-        $this->assertArrayHasKey('updatedAt', $content);
-        $this->assertStringStartsWith(date('Y-m-d'), $content['updatedAt']);
-        $this->assertSame($expectedIncrement.'-'.$code, $content['code']);
-    }
-
     public function testDecksAssociationsCardRemoval(): void
     {
         foreach (self::PUT_CARD_REMOVAL_DECKS as $key => $payload) {
@@ -787,17 +787,6 @@ class DecksPutTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array<DeckType|string>>
-     */
-    public function invalidDeckProvider(): array
-    {
-        return $this->buildPutProvider(
-            self::PUT_INVALID_DECKS,
-            self::PUT_FIXTURE_DECKS
-        );
-    }
-
-    /**
      * @dataProvider invalidDeckProvider
      *
      * @param DeckType $fixture
@@ -859,6 +848,17 @@ class DecksPutTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<DeckType|string>>
+     */
+    public function invalidDeckProvider(): array
+    {
+        return $this->buildPutProvider(
+            self::PUT_INVALID_DECKS,
+            self::PUT_FIXTURE_DECKS
+        );
     }
 
     public function testDecksPutInvalidAssociations(): void
@@ -1040,8 +1040,8 @@ class DecksPutTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(200);
 
         $content = json_decode($response->getContent(), true);
-        $contentDeckIris =
-            array_map(fn ($deck) => $deck['@id'], $content['decks']);
+        $contentDeckIris
+            = array_map(fn ($deck) => $deck['@id'], $content['decks']);
 
         $this->assertSame(Deck::sortByIri($deckIris), $contentDeckIris);
 
@@ -1060,8 +1060,8 @@ class DecksPutTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(200);
 
         $card = json_decode($response->getContent(), true);
-        $contentDeckIris =
-            array_map(fn ($deck) => $deck['@id'], $card['decks']);
+        $contentDeckIris
+            = array_map(fn ($deck) => $deck['@id'], $card['decks']);
 
         $this->assertNotContains($deckToDelete, $contentDeckIris);
         unset($deckIris[1]);

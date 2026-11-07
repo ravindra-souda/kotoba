@@ -40,10 +40,10 @@ class LooselyConventionalCommits implements Rule
             scope is optional
             subject with first letter not capitalized and no final dot
         */
-        $re =
-            '/('.
-            implode('|', self::TYPES).
-            ')(\([a-z]+\))?: [a-z0-9].*[^.]$/m';
+        $re
+            = '/('
+            .implode('|', self::TYPES)
+            .')(\([a-z]+\))?: [a-z0-9].*[^.]$/m';
 
         return (bool) preg_match($re, $message->getSubject());
     }

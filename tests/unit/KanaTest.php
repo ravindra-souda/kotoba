@@ -13,6 +13,16 @@ use PHPUnit\Framework\TestCase;
 class KanaTest extends TestCase
 {
     /**
+     * @dataProvider isValidHiraganaProvider
+     */
+    public function testIsValidHiragana(
+        ?string $string,
+        bool $expected,
+    ): void {
+        $this->assertSame($expected, Kana::isValidHiragana($string));
+    }
+
+    /**
      * @return array<array<null|bool|string>>
      */
     public function isValidHiraganaProvider(): array
@@ -43,15 +53,14 @@ class KanaTest extends TestCase
     }
 
     /**
-     * @dataProvider isValidHiraganaProvider
-     *
-     * @param ?string $string
+     * @dataProvider isValidKatakanaProvider
+     * @dataProvider specialKatakanaGlideProvider
      */
-    public function testIsValidHiragana(
+    public function testIsValidKatakana(
         ?string $string,
         bool $expected,
     ): void {
-        $this->assertSame($expected, Kana::isValidHiragana($string));
+        $this->assertSame($expected, Kana::isValidKatakana($string));
     }
 
     /**
@@ -110,18 +119,5 @@ class KanaTest extends TestCase
         }
 
         return $provider;
-    }
-
-    /**
-     * @dataProvider isValidKatakanaProvider
-     * @dataProvider specialKatakanaGlideProvider
-     *
-     * @param ?string $string
-     */
-    public function testIsValidKatakana(
-        ?string $string,
-        bool $expected,
-    ): void {
-        $this->assertSame($expected, Kana::isValidKatakana($string));
     }
 }

@@ -13,6 +13,26 @@ use PHPUnit\Framework\TestCase;
 class VerbTest extends TestCase
 {
     /**
+     * @dataProvider hasValidGroupProvider
+     *
+     * @param array<mixed> $params
+     */
+    public function testHasValidGroup(
+        array $params,
+        int $expected,
+    ): void {
+        $verb = new Verb();
+        $verb->setGroup($params['group']);
+
+        $this->assertSame(
+            $expected,
+            $verb->hasValidGroup(
+                $params['inflections']
+            )
+        );
+    }
+
+    /**
      * @return array<string,array<array<mixed>|int>>>
      */
     public function hasValidGroupProvider(): array
@@ -162,23 +182,25 @@ class VerbTest extends TestCase
     }
 
     /**
-     * @dataProvider hasValidGroupProvider
+     * @dataProvider conjugateValidProvider
      *
      * @param array<mixed> $params
+     * @param array<mixed> $expected
      */
-    public function testHasValidGroup(
+    public function testConjugateValid(
         array $params,
-        int $expected,
+        array $expected,
+        bool $isReviewed,
     ): void {
         $verb = new Verb();
-        $verb->setGroup($params['group']);
+        $verb
+            ->setGroup($params['group'])
+            ->setInflections($params['inflections'])
+            ->conjugate()
+        ;
 
-        $this->assertSame(
-            $expected,
-            $verb->hasValidGroup(
-                $params['inflections']
-            )
-        );
+        $this->assertEquals($expected, $verb->getInflections());
+        $this->assertSame($isReviewed, $verb->isReviewed());
     }
 
     /**
@@ -584,46 +606,6 @@ class VerbTest extends TestCase
     }
 
     /**
-     * @dataProvider conjugateValidProvider
-     *
-     * @param array<mixed> $params
-     * @param array<mixed> $expected
-     */
-    public function testConjugateValid(
-        array $params,
-        array $expected,
-        bool $isReviewed,
-    ): void {
-        $verb = new Verb();
-        $verb
-            ->setGroup($params['group'])
-            ->setInflections($params['inflections'])
-            ->conjugate()
-        ;
-
-        $this->assertEquals($expected, $verb->getInflections());
-        $this->assertSame($isReviewed, $verb->isReviewed());
-    }
-
-    /**
-     * @return array<mixed>
-     */
-    public function conjugateInvalidProvider(): array
-    {
-        $provider = [];
-
-        // Get only invalid inflections
-        foreach ($this->hasValidGroupProvider() as $key => [$payload, $expected]) {
-            /** @var array{inflections:null|array<string>|string} $payload */
-            if (0 !== $expected && is_array($payload['inflections'])) {
-                $provider[$key] = $payload;
-            }
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider conjugateInvalidProvider
      *
      * @param array<mixed> $inflections
@@ -643,5 +625,23 @@ class VerbTest extends TestCase
             ->setInflections($inflections)
             ->conjugate()
         ;
+    }
+
+    /**
+     * @return array<mixed>
+     */
+    public function conjugateInvalidProvider(): array
+    {
+        $provider = [];
+
+        // Get only invalid inflections
+        foreach ($this->hasValidGroupProvider() as $key => [$payload, $expected]) {
+            /** @var array{inflections:null|array<string>|string} $payload */
+            if (0 !== $expected && is_array($payload['inflections'])) {
+                $provider[$key] = $payload;
+            }
+        }
+
+        return $provider;
     }
 }

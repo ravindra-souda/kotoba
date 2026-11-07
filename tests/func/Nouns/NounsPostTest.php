@@ -147,11 +147,11 @@ class NounsPostTest extends ApiTestCase
                 'hiragana' => '',
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.
-                Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Noun::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'hiragana_written_in_katakana' => [
             'payload' => [
@@ -274,21 +274,6 @@ class NounsPostTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,list<NounType>>
-     */
-    public function validNounsProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::POST_COMPLETE_VALID_NOUNS as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_NOUNS[$key] ?? $value;
-            $provider[$key] = [$value, $expected];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validNounsProvider
      *
      * @param NounType         $payload
@@ -331,11 +316,18 @@ class NounsPostTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array<NounType|string>>
+     * @return array<string,list<NounType>>
      */
-    public function invalidNounsProvider(): array
+    public function validNounsProvider(): array
     {
-        return $this->buildPostProvider(self::POST_INVALID_NOUNS);
+        $provider = [];
+
+        foreach (self::POST_COMPLETE_VALID_NOUNS as $key => $value) {
+            $expected = self::POST_COMPLETE_EXPECTED_NOUNS[$key] ?? $value;
+            $provider[$key] = [$value, $expected];
+        }
+
+        return $provider;
     }
 
     /**
@@ -365,5 +357,13 @@ class NounsPostTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<NounType|string>>
+     */
+    public function invalidNounsProvider(): array
+    {
+        return $this->buildPostProvider(self::POST_INVALID_NOUNS);
     }
 }

@@ -13,6 +13,16 @@ use PHPUnit\Framework\TestCase;
 class KatakanaTest extends TestCase
 {
     /**
+     * @dataProvider isValidKatakanaProvider
+     */
+    public function testIsValidKatakana(
+        ?string $string,
+        bool $expected,
+    ): void {
+        $this->assertSame($expected, Noun::isValidKatakana($string));
+    }
+
+    /**
      * @return array<array<null|bool|string>>
      */
     public function isValidKatakanaProvider(): array
@@ -34,17 +44,5 @@ class KatakanaTest extends TestCase
             'false_hiragana_and_katakana' => ['あア', false],
             'false_kanji_and_katakana' => ['食ベル', false],
         ];
-    }
-
-    /**
-     * @dataProvider isValidKatakanaProvider
-     *
-     * @param ?string $string
-     */
-    public function testIsValidKatakana(
-        ?string $string,
-        bool $expected,
-    ): void {
-        $this->assertSame($expected, Noun::isValidKatakana($string));
     }
 }

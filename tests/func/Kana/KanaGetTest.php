@@ -67,8 +67,8 @@ class KanaGetTest extends ApiTestCase
         array_walk(
             $fixtures,
             fn (&$fixture) => $fixture['romaji'] = substr(
-                'x'.
-                Kana::toRomaji($fixture['hiragana'] ?? $fixture['katakana']),
+                'x'
+                .Kana::toRomaji($fixture['hiragana'] ?? $fixture['katakana']),
                 0,
                 4
             )
@@ -86,6 +86,34 @@ class KanaGetTest extends ApiTestCase
             static::assertResponseStatusCodeSame(201);
             static::assertMatchesResourceItemJsonSchema(Kana::class);
         }
+    }
+
+    /**
+     * @dataProvider searchKanaProvider
+     *
+     * @param list<KanaType> $expected
+     */
+    public function testKanaGetSearch(
+        string $url,
+        array $expected,
+    ): void {
+        $response = static::createClient()->request(
+            'GET',
+            '/api/cards/kana'.$url,
+        );
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertResponseHeaderSame(
+            'content-type',
+            'application/ld+json; charset=utf-8'
+        );
+        $content = json_decode($response->getContent(), true);
+
+        $this->assertSame(count($expected), $content['totalItems']);
+        $this->assertArraySubset(
+            array_slice($expected, 0, $this->getItemsPerPage()),
+            $content['member']
+        );
+        $this->assertMatchesResourceCollectionJsonSchema(Kana::class);
     }
 
     /**
@@ -145,59 +173,6 @@ class KanaGetTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider searchKanaProvider
-     *
-     * @param list<KanaType> $expected
-     */
-    public function testKanaGetSearch(
-        string $url,
-        array $expected,
-    ): void {
-        $response = static::createClient()->request(
-            'GET',
-            '/api/cards/kana'.$url,
-        );
-        $this->assertResponseStatusCodeSame(200);
-        $this->assertResponseHeaderSame(
-            'content-type',
-            'application/ld+json; charset=utf-8'
-        );
-        $content = json_decode($response->getContent(), true);
-
-        $this->assertSame(count($expected), $content['totalItems']);
-        $this->assertArraySubset(
-            array_slice($expected, 0, $this->getItemsPerPage()),
-            $content['member']
-        );
-        $this->assertMatchesResourceCollectionJsonSchema(Kana::class);
-    }
-
-    /**
-     * @return array<string,array<string,list<KanaType>|string>>
-     */
-    public function sortKanaProvider(): array
-    {
-        return [
-            'romaji_asc' => [
-                'url' => '?romaji=xr&order[romaji]=asc',
-                'expected' => [
-                    self::GET_SORT_FIXTURES['romaji_asc'][2],
-                    self::GET_SORT_FIXTURES['romaji_asc'][0],
-                    self::GET_SORT_FIXTURES['romaji_asc'][1],
-                ],
-            ],
-            'romaji_desc' => [
-                'url' => '?romaji=xs&order[romaji]=desc',
-                'expected' => [
-                    self::GET_SORT_FIXTURES['romaji_desc'][1],
-                    self::GET_SORT_FIXTURES['romaji_desc'][2],
-                    self::GET_SORT_FIXTURES['romaji_desc'][0],
-                ],
-            ],
-        ];
-    }
-
-    /**
      * @dataProvider sortKanaProvider
      *
      * @param list<KanaType> $expected
@@ -228,12 +203,37 @@ class KanaGetTest extends ApiTestCase
         $this->assertMatchesResourceCollectionJsonSchema(Kana::class);
     }
 
+    /**
+     * @return array<string,array<string,list<KanaType>|string>>
+     */
+    public function sortKanaProvider(): array
+    {
+        return [
+            'romaji_asc' => [
+                'url' => '?romaji=xr&order[romaji]=asc',
+                'expected' => [
+                    self::GET_SORT_FIXTURES['romaji_asc'][2],
+                    self::GET_SORT_FIXTURES['romaji_asc'][0],
+                    self::GET_SORT_FIXTURES['romaji_asc'][1],
+                ],
+            ],
+            'romaji_desc' => [
+                'url' => '?romaji=xs&order[romaji]=desc',
+                'expected' => [
+                    self::GET_SORT_FIXTURES['romaji_desc'][1],
+                    self::GET_SORT_FIXTURES['romaji_desc'][2],
+                    self::GET_SORT_FIXTURES['romaji_desc'][0],
+                ],
+            ],
+        ];
+    }
+
     public function testKanaGetOneKana(): string
     {
         $response = static::createClient()->request(
             'GET',
-            'api/cards/kana?romaji=x&katakana='.
-            self::GET_SEARCH_FIXTURES['katakana_glide']['katakana']
+            'api/cards/kana?romaji=x&katakana='
+            .self::GET_SEARCH_FIXTURES['katakana_glide']['katakana']
         );
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
@@ -287,16 +287,6 @@ class KanaGetTest extends ApiTestCase
     }
 
     /**
-     * @return array<array<string>>
-     */
-    public function emptyCollectionProvider(): array
-    {
-        return [
-            'field' => ['?romaji=dummy'],
-        ];
-    }
-
-    /**
      * @dataProvider emptyCollectionProvider
      */
     public function testKanaGetEmptyCollection(string $url): void
@@ -315,6 +305,16 @@ class KanaGetTest extends ApiTestCase
             '@type' => 'Collection',
             'totalItems' => 0,
         ]);
+    }
+
+    /**
+     * @return array<array<string>>
+     */
+    public function emptyCollectionProvider(): array
+    {
+        return [
+            'field' => ['?romaji=dummy'],
+        ];
     }
 
     public function testKanaGetPagination(): void

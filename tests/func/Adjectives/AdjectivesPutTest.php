@@ -260,11 +260,11 @@ class AdjectivesPutTest extends ApiTestCase
                 'hiragana' => ' ',
                 'katakana' => '    ',
             ],
-            'message' => 'hiragana: '.
-                Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'hiragana_written_in_katakana' => [
             'fixture' => 'i_adjective',
@@ -417,29 +417,6 @@ class AdjectivesPutTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,array<AdjectiveType|string>>
-     */
-    public function validAdjectiveProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::PUT_VALID_ADJECTIVES as $key => $value) {
-            ['fixture' => $fixture, 'payload' => $payload] = $value;
-            $fixture = self::PUT_FIXTURE_ADJECTIVES[$fixture];
-            $payload = array_merge($fixture, $payload);
-
-            /** @var array<string,mixed> $doc */
-            $doc = self::PUT_EXPECTED_ADJECTIVES[$key]['doc'];
-
-            $expected = array_filter($doc, fn ($val) => !is_null($val));
-            $code = self::PUT_EXPECTED_ADJECTIVES[$key]['code'];
-            $provider[$key] = [$fixture, $payload, $expected, $code];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validAdjectiveProvider
      *
      * @param AdjectiveType $fixture
@@ -499,12 +476,24 @@ class AdjectivesPutTest extends ApiTestCase
     /**
      * @return array<string,array<AdjectiveType|string>>
      */
-    public function invalidAdjectiveProvider(): array
+    public function validAdjectiveProvider(): array
     {
-        return $this->buildPutProvider(
-            self::PUT_INVALID_ADJECTIVES,
-            self::PUT_FIXTURE_ADJECTIVES
-        );
+        $provider = [];
+
+        foreach (self::PUT_VALID_ADJECTIVES as $key => $value) {
+            ['fixture' => $fixture, 'payload' => $payload] = $value;
+            $fixture = self::PUT_FIXTURE_ADJECTIVES[$fixture];
+            $payload = array_merge($fixture, $payload);
+
+            /** @var array<string,mixed> $doc */
+            $doc = self::PUT_EXPECTED_ADJECTIVES[$key]['doc'];
+
+            $expected = array_filter($doc, fn ($val) => !is_null($val));
+            $code = self::PUT_EXPECTED_ADJECTIVES[$key]['code'];
+            $provider[$key] = [$fixture, $payload, $expected, $code];
+        }
+
+        return $provider;
     }
 
     /**
@@ -554,6 +543,17 @@ class AdjectivesPutTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<AdjectiveType|string>>
+     */
+    public function invalidAdjectiveProvider(): array
+    {
+        return $this->buildPutProvider(
+            self::PUT_INVALID_ADJECTIVES,
+            self::PUT_FIXTURE_ADJECTIVES
+        );
     }
 
     public function testAdjectivesPutUnknown(): void

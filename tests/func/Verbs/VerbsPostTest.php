@@ -484,11 +484,11 @@ class VerbsPostTest extends ApiTestCase
                 'hiragana' => '',
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.
-                Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Verb::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'hiragana_written_in_katakana' => [
             'payload' => [
@@ -672,21 +672,6 @@ class VerbsPostTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,list<VerbType>>
-     */
-    public function validVerbsProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::POST_COMPLETE_VALID_VERBS as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_VERBS[$key] ?? $value;
-            $provider[$key] = [$value, $expected];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validVerbsProvider
      *
      * @param VerbType         $payload
@@ -723,11 +708,18 @@ class VerbsPostTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array<string|VerbType>>
+     * @return array<string,list<VerbType>>
      */
-    public function invalidVerbsProvider(): array
+    public function validVerbsProvider(): array
     {
-        return $this->buildPostProvider(self::POST_INVALID_VERBS);
+        $provider = [];
+
+        foreach (self::POST_COMPLETE_VALID_VERBS as $key => $value) {
+            $expected = self::POST_COMPLETE_EXPECTED_VERBS[$key] ?? $value;
+            $provider[$key] = [$value, $expected];
+        }
+
+        return $provider;
     }
 
     /**
@@ -757,5 +749,13 @@ class VerbsPostTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<string|VerbType>>
+     */
+    public function invalidVerbsProvider(): array
+    {
+        return $this->buildPostProvider(self::POST_INVALID_VERBS);
     }
 }

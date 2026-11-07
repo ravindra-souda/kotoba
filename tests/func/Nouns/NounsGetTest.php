@@ -139,9 +139,9 @@ class NounsGetTest extends ApiTestCase
         $fixtures = self::GET_SEARCH_FIXTURES;
         array_walk(
             $fixtures,
-            fn (&$fixture) => $fixture['romaji'] =
-                'pagination'.
-                Noun::toRomaji(
+            fn (&$fixture) => $fixture['romaji']
+                = 'pagination'
+                .Noun::toRomaji(
                     $fixture['hiragana'] ?? $fixture['katakana'] ?? ''
                 )
         );
@@ -158,6 +158,34 @@ class NounsGetTest extends ApiTestCase
             static::assertResponseStatusCodeSame(201);
             static::assertMatchesResourceItemJsonSchema(Noun::class);
         }
+    }
+
+    /**
+     * @dataProvider searchNounsProvider
+     *
+     * @param list<NounType> $expected
+     */
+    public function testNounsGetSearch(
+        string $url,
+        array $expected,
+    ): void {
+        $response = static::createClient()->request(
+            'GET',
+            '/api/cards/nouns'.$url,
+        );
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertResponseHeaderSame(
+            'content-type',
+            'application/ld+json; charset=utf-8'
+        );
+        $content = json_decode($response->getContent(), true);
+
+        $this->assertSame(count($expected), $content['totalItems']);
+        $this->assertArraySubset(
+            array_slice($expected, 0, $this->getItemsPerPage()),
+            $content['member']
+        );
+        $this->assertMatchesResourceCollectionJsonSchema(Noun::class);
     }
 
     /**
@@ -244,39 +272,39 @@ class NounsGetTest extends ApiTestCase
                 ],
             ],
             'meaning' => [
-                'url' => '?meaning[lang]=en'.
-                    '&meaning[search]=candy&romaji=pagination',
+                'url' => '?meaning[lang]=en'
+                    .'&meaning[search]=candy&romaji=pagination',
                 'expected' => [
                     self::GET_SEARCH_FIXTURES['bikago_o'],
                 ],
             ],
             'meaning_insensitive' => [
-                'url' => '?meaning[lang]=en'.
-                    '&meaning[search]=TurTLe&romaji=pagination',
+                'url' => '?meaning[lang]=en'
+                    .'&meaning[search]=TurTLe&romaji=pagination',
                 'expected' => [
                     self::GET_SEARCH_FIXTURES['kanji_2'],
                 ],
             ],
             'meaning_lang' => [
-                'url' => '?meaning[lang]=fr'.
-                    '&meaning[search]=loup&romaji=pagination',
+                'url' => '?meaning[lang]=fr'
+                    .'&meaning[search]=loup&romaji=pagination',
                 'expected' => [
                     self::GET_SEARCH_FIXTURES['kanji'],
                 ],
             ],
             'meaning_lang_unknown' => [
-                'url' => '?meaning[lang]=dummy'.
-                    '&meaning[search]=tiger&romaji=pagination',
+                'url' => '?meaning[lang]=dummy'
+                    .'&meaning[search]=tiger&romaji=pagination',
                 'expected' => [],
             ],
             'meaning_lang_missing' => [
-                'url' => '?meaning[search]=tiger'.
-                    '&romaji=paginationu&order[romaji]=asc',
+                'url' => '?meaning[search]=tiger'
+                    .'&romaji=paginationu&order[romaji]=asc',
                 'expected' => self::GET_SORT_FIXTURES,
             ],
             'meaning_search_missing' => [
-                'url' => '?meaning[lang]=en'.
-                    '&romaji=paginationu&order[romaji]=asc',
+                'url' => '?meaning[lang]=en'
+                    .'&romaji=paginationu&order[romaji]=asc',
                 'expected' => self::GET_SORT_FIXTURES,
             ],
             'romaji' => [
@@ -293,11 +321,11 @@ class NounsGetTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider searchNounsProvider
+     * @dataProvider sortNounsProvider
      *
      * @param list<NounType> $expected
      */
-    public function testNounsGetSearch(
+    public function testNounsGetSort(
         string $url,
         array $expected,
     ): void {
@@ -305,6 +333,7 @@ class NounsGetTest extends ApiTestCase
             'GET',
             '/api/cards/nouns'.$url,
         );
+
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
             'content-type',
@@ -313,10 +342,12 @@ class NounsGetTest extends ApiTestCase
         $content = json_decode($response->getContent(), true);
 
         $this->assertSame(count($expected), $content['totalItems']);
-        $this->assertArraySubset(
-            array_slice($expected, 0, $this->getItemsPerPage()),
-            $content['member']
-        );
+        for ($i = 0; $i < count($expected); ++$i) {
+            $this->assertArraySubset(
+                $expected[$i],
+                $content['member'][$i]
+            );
+        }
         $this->assertMatchesResourceCollectionJsonSchema(Noun::class);
     }
 
@@ -353,43 +384,12 @@ class NounsGetTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @dataProvider sortNounsProvider
-     *
-     * @param list<NounType> $expected
-     */
-    public function testNounsGetSort(
-        string $url,
-        array $expected,
-    ): void {
-        $response = static::createClient()->request(
-            'GET',
-            '/api/cards/nouns'.$url,
-        );
-
-        $this->assertResponseStatusCodeSame(200);
-        $this->assertResponseHeaderSame(
-            'content-type',
-            'application/ld+json; charset=utf-8'
-        );
-        $content = json_decode($response->getContent(), true);
-
-        $this->assertSame(count($expected), $content['totalItems']);
-        for ($i = 0; $i < count($expected); ++$i) {
-            $this->assertArraySubset(
-                $expected[$i],
-                $content['member'][$i]
-            );
-        }
-        $this->assertMatchesResourceCollectionJsonSchema(Noun::class);
-    }
-
     public function testNounsGetOneNoun(): string
     {
         $response = static::createClient()->request(
             'GET',
-            'api/cards/nouns?kanji='.
-            self::GET_SEARCH_FIXTURES['kanji_3']['kanji']
+            'api/cards/nouns?kanji='
+            .self::GET_SEARCH_FIXTURES['kanji_3']['kanji']
         );
         $this->assertResponseStatusCodeSame(200);
         $this->assertResponseHeaderSame(
@@ -443,16 +443,6 @@ class NounsGetTest extends ApiTestCase
     }
 
     /**
-     * @return array<array<string>>
-     */
-    public function emptyCollectionProvider(): array
-    {
-        return [
-            'field' => ['?romaji=dummy'],
-        ];
-    }
-
-    /**
      * @dataProvider emptyCollectionProvider
      */
     public function testNounsGetEmptyCollection(string $url): void
@@ -471,6 +461,16 @@ class NounsGetTest extends ApiTestCase
             '@type' => 'Collection',
             'totalItems' => 0,
         ]);
+    }
+
+    /**
+     * @return array<array<string>>
+     */
+    public function emptyCollectionProvider(): array
+    {
+        return [
+            'field' => ['?romaji=dummy'],
+        ];
     }
 
     public function testNounsGetPagination(): void
@@ -494,8 +494,8 @@ class NounsGetTest extends ApiTestCase
             'view' => [
                 '@type' => 'PartialCollectionView',
                 'first' => '/api/cards/nouns?romaji=pagination&page=1',
-                'last' => '/api/cards/nouns?romaji=pagination&page='.
-                    $lastPage,
+                'last' => '/api/cards/nouns?romaji=pagination&page='
+                    .$lastPage,
                 'next' => '/api/cards/nouns?romaji=pagination&page=2',
             ],
         ]);

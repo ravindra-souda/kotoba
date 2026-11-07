@@ -157,11 +157,11 @@ class AdjectivesPostTest extends ApiTestCase
                 'hiragana' => '',
                 'katakana' => '',
             ],
-            'message' => 'hiragana: '.
-                Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA.
-                PHP_EOL.
-                'katakana: '.
-                Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
+            'message' => 'hiragana: '
+                .Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA
+                .PHP_EOL
+                .'katakana: '
+                .Adjective::VALIDATION_ERR_NO_HIRAGANA_NOR_KATAKANA,
         ],
         'hiragana_written_in_katakana' => [
             'payload' => [
@@ -298,21 +298,6 @@ class AdjectivesPostTest extends ApiTestCase
     ];
 
     /**
-     * @return array<string,list<AdjectiveType>>
-     */
-    public function validAdjectivesProvider(): array
-    {
-        $provider = [];
-
-        foreach (self::POST_COMPLETE_VALID_ADJECTIVES as $key => $value) {
-            $expected = self::POST_COMPLETE_EXPECTED_ADJECTIVES[$key] ?? $value;
-            $provider[$key] = [$value, $expected];
-        }
-
-        return $provider;
-    }
-
-    /**
      * @dataProvider validAdjectivesProvider
      *
      * @param AdjectiveType         $payload
@@ -349,11 +334,18 @@ class AdjectivesPostTest extends ApiTestCase
     }
 
     /**
-     * @return array<string,array<AdjectiveType|string>>
+     * @return array<string,list<AdjectiveType>>
      */
-    public function invalidAdjectivesProvider(): array
+    public function validAdjectivesProvider(): array
     {
-        return $this->buildPostProvider(self::POST_INVALID_ADJECTIVES);
+        $provider = [];
+
+        foreach (self::POST_COMPLETE_VALID_ADJECTIVES as $key => $value) {
+            $expected = self::POST_COMPLETE_EXPECTED_ADJECTIVES[$key] ?? $value;
+            $provider[$key] = [$value, $expected];
+        }
+
+        return $provider;
     }
 
     /**
@@ -385,5 +377,13 @@ class AdjectivesPostTest extends ApiTestCase
 
         // needed to trigger the exception
         $content = json_decode($response->getContent(), true);
+    }
+
+    /**
+     * @return array<string,array<AdjectiveType|string>>
+     */
+    public function invalidAdjectivesProvider(): array
+    {
+        return $this->buildPostProvider(self::POST_INVALID_ADJECTIVES);
     }
 }

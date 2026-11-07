@@ -13,6 +13,14 @@ use PHPUnit\Framework\TestCase;
 class HiraganaTest extends TestCase
 {
     /**
+     * @dataProvider isValidHiraganaProvider
+     */
+    public function testIsValidHiragana(?string $string, bool $expected): void
+    {
+        $this->assertSame($expected, Noun::isValidHiragana($string));
+    }
+
+    /**
      * @return array<array<null|bool|string>>
      */
     public function isValidHiraganaProvider(): array
@@ -36,13 +44,20 @@ class HiraganaTest extends TestCase
     }
 
     /**
-     * @dataProvider isValidHiraganaProvider
-     *
-     * @param ?string $string
+     * @dataProvider hasHiraganaOrKatakanaProvider
      */
-    public function testIsValidHiragana(?string $string, bool $expected): void
-    {
-        $this->assertSame($expected, Noun::isValidHiragana($string));
+    public function testhasHiraganaOrKatakana(
+        ?string $hiragana,
+        ?string $katakana,
+        bool $expected
+    ): void {
+        $noun = new Noun();
+        $noun
+            ->setHiragana($hiragana)
+            ->setKatakana($katakana)
+        ;
+
+        $this->assertSame($expected, $noun->hasHiraganaOrKatakana());
     }
 
     /**
@@ -68,26 +83,6 @@ class HiraganaTest extends TestCase
             'false_null_empty' => [null, '', false],
             'false_null_space' => [null, ' ', false],
         ];
-    }
-
-    /**
-     * @dataProvider hasHiraganaOrKatakanaProvider
-     *
-     * @param ?string $hiragana
-     * @param ?string $katakana
-     */
-    public function testhasHiraganaOrKatakana(
-        ?string $hiragana,
-        ?string $katakana,
-        bool $expected
-    ): void {
-        $noun = new Noun();
-        $noun
-            ->setHiragana($hiragana)
-            ->setKatakana($katakana)
-        ;
-
-        $this->assertSame($expected, $noun->hasHiraganaOrKatakana());
     }
 
     /**
