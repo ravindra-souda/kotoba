@@ -300,7 +300,10 @@ class NounsPutTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/cards/nouns',
-            ['json' => $fixture]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $fixture,
+            ]
         );
         $this->assertResponseStatusCodeSame(201);
         $_id = json_decode($response->getContent(), true)['@id'];
@@ -381,7 +384,10 @@ class NounsPutTest extends ApiTestCase
         $response = static::createClient()->request(
             'POST',
             '/api/cards/nouns',
-            ['json' => $fixture]
+            [
+                'headers' => ['Content-Type' => 'application/ld+json'],
+                'json' => $fixture,
+            ]
         );
         $this->assertResponseStatusCodeSame(201);
         $_id = json_decode($response->getContent(), true)['@id'];
@@ -405,7 +411,7 @@ class NounsPutTest extends ApiTestCase
         $this->assertResponseStatusCodeSame(422);
         $this->assertResponseHeaderSame(
             'content-type',
-            'application/ld+json; charset=utf-8'
+            'application/problem+json; charset=utf-8'
         );
 
         // needed to trigger the exception
@@ -429,6 +435,7 @@ class NounsPutTest extends ApiTestCase
             'PUT',
             'api/cards/nouns/dummy',
             [
+                'headers' => ['Content-Type' => 'application/ld+json'],
                 'json' => self::PUT_VALID_NOUNS['hiragana'],
             ]
         );
@@ -441,6 +448,7 @@ class NounsPutTest extends ApiTestCase
             'POST',
             '/api/cards/nouns',
             [
+                'headers' => ['Content-Type' => 'application/ld+json'],
                 'json' => self::PUT_FIXTURE_NOUNS['default'],
             ]
         );
