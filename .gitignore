@@ -35,3 +35,5 @@ phpstan.neon
 ###> phive ###
 /tools
 ###< phive ###
+
+config/reference.php

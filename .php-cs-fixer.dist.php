@@ -1,14 +1,21 @@
 <?php
 
 declare(strict_types=1);
+use PhpCsFixer\Config;
+use PhpCsFixer\Finder;
 
-$finder = (new PhpCsFixer\Finder())
+$finder = (new Finder())
     ->in(__DIR__)
     ->exclude('var')
-    ->notPath(['src/Kernel.php', 'tests/bootstrap.php'])
+    ->notPath([
+        'config/bundles.php',
+        'config/reference.php',
+        'src/Kernel.php',
+        'tests/bootstrap.php',
+    ])
 ;
 
-return (new PhpCsFixer\Config())
+return (new Config())
     ->setRules([
         '@PhpCsFixer' => true,
         'declare_strict_types' => true,

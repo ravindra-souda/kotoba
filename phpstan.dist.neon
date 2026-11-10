@@ -8,6 +8,8 @@ parameters:
         - tests/
     bootstrapFiles:
         - phar://%currentWorkingDirectory%/tools/captainhook.phar/vendor/autoload.php
+    excludePaths:
+        - config/reference.php
 includes:
     - vendor/phpstan/phpstan-symfony/extension.neon
     - vendor/phpstan/phpstan-symfony/rules.neon
