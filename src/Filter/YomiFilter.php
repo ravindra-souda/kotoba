@@ -53,7 +53,7 @@ final class YomiFilter extends AbstractFilter
     }
 
     /**
-     * @param array<mixed> $context
+     * @param array<string,mixed> $context
      */
     protected function filterProperty(
         string $property,
