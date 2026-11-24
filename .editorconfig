@@ -10,7 +10,7 @@ indent_style = space
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[docker-compose*.y{,a}ml]
+[{docker-compose*.y{,a}ml,Dockerfile}]
 indent_size = 2
 
 [*.md]

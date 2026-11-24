@@ -1,6 +1,7 @@
-FROM dunglas/frankenphp:sha-69416cc-php8.2-alpine@sha256:a5b9d58f6ee3298b05cf3113c76267b6d5a34afe8259e0a37089001beb614d9c AS base
+FROM dunglas/frankenphp:1.14.2-php8.5.14-alpine@sha256:3db26f7b7f3de56365789f71444c63d6d8b334f22bf20cde3e1db7db486c3d88 \
+  AS base
 
-RUN install-php-extensions mongodb-1.21.12 intl
+RUN install-php-extensions mongodb-2.5.11 intl
 WORKDIR /app
 
 # running as a non-root user

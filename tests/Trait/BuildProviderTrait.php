@@ -92,20 +92,24 @@ trait BuildProviderTrait
         array $test,
         array $payload
     ): array {
-        if (!isset($test['maxlength']) || !isset($test['message']['values'])) {
+        if (!isset($test['maxlength'])
+            || !isset($test['message']['values'])) {
             return $payload;
         }
-        if (is_numeric($test['message']['values'])) {
-            $maxlength = $test['maxlength'];
-            $prop = array_key_first($maxlength);
+        $maxlength = $test['maxlength'];
 
-            /** @var AdjectiveType|DeckType $payload */
-            $payload[$prop]
-                = str_repeat(
-                    $maxlength[$prop],
-                    (int) $test['message']['values'] + 1
-                );
+        if (empty($maxlength)
+            || !is_numeric($test['message']['values'])) {
+            return $payload;
         }
+        $prop = array_key_first($maxlength);
+
+        /** @var AdjectiveType|DeckType $payload */
+        $payload[$prop]
+            = str_repeat(
+                $maxlength[$prop],
+                (int) $test['message']['values'] + 1
+            );
 
         return $payload;
     }
