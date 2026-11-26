@@ -22,7 +22,7 @@
                 "action": "vendor/bin/phpstan --memory-limit=512M"
             },
             {
-                "action": "php bin/phpunit --testdox"
+                "action": "tools/phpunit.phar --testdox"
             },
             {
                 "action": "tools/php-cs-fixer fix {$STAGED_FILES|of-type:php} --config=.php-cs-fixer.dist.php --allow-risky=yes"

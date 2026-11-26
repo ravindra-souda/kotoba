@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use PHPUnit\Framework\Attributes\CoversNothing;
+
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class DecksDeleteTest extends KotobaApiTestCase
 {
     private const DELETE_VALID_DECK = [

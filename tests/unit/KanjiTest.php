@@ -3,18 +3,17 @@
 declare(strict_types=1);
 
 use App\Document\Noun;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class KanjiTest extends TestCase
 {
-    /**
-     * @dataProvider isValidKanjiProvider
-     */
+    #[DataProvider('isValidKanjiProvider')]
     public function testIsValidKanji(
         ?string $string,
         bool $expected,
@@ -25,7 +24,7 @@ class KanjiTest extends TestCase
     /**
      * @return array<array<null|bool|string>>
      */
-    public function isValidKanjiProvider(): array
+    public static function isValidKanjiProvider(): array
     {
         return [
             'true_empty' => ['', true],
