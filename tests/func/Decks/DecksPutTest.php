@@ -6,17 +6,17 @@ namespace App\Tests;
 
 use App\Document\Deck;
 use App\Exception\CardsNotFoundException;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Component\HttpClient\Exception\ClientException;
 
 /**
- * @internal
- *
- * @coversNothing
- *
  * @phpstan-import-type DeckType from Types
  * @phpstan-import-type DeckExpectedType from Types
  * @phpstan-import-type CardExpectedType from Types
  */
+#[CoversNothing]
 class DecksPutTest extends KotobaApiTestCase
 {
     use Trait\BuildProviderTrait;
@@ -488,7 +488,7 @@ class DecksPutTest extends KotobaApiTestCase
     /**
      * @return array<string,array<null|DeckType|string>>
      */
-    public function validDeckProvider(): array
+    public static function validDeckProvider(): array
     {
         return [
             'title' => [
@@ -642,12 +642,11 @@ class DecksPutTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider validDeckProvider
-     *
      * @param DeckType $fixture
      * @param DeckType $payload
      * @param DeckType $expected
      */
+    #[DataProvider('validDeckProvider')]
     public function testDecksPutValid(
         array $fixture,
         ?string $fixtureCardsKey,
@@ -789,20 +788,19 @@ class DecksPutTest extends KotobaApiTestCase
     /**
      * @return array<string,array<DeckType|string>>
      */
-    public function invalidDeckProvider(): array
+    public static function invalidDeckProvider(): array
     {
-        return $this->buildPutProvider(
+        return self::buildPutProvider(
             self::PUT_INVALID_DECKS,
             self::PUT_FIXTURE_DECKS
         );
     }
 
     /**
-     * @dataProvider invalidDeckProvider
-     *
      * @param DeckType $fixture
      * @param DeckType $payload
      */
+    #[DataProvider('invalidDeckProvider')]
     public function testDecksPutInvalid(
         array $fixture,
         array $payload,
@@ -1066,10 +1064,9 @@ class DecksPutTest extends KotobaApiTestCase
     }
 
     /**
-     * @depends testReverseMappingCard
-     *
      * @param array{0:DeckExpectedType,1:CardExpectedType} $fixtures
      */
+    #[Depends('testReverseMappingCard')]
     public function testNoCircularReferences(array $fixtures): void
     {
         [$deck, $card] = $fixtures;

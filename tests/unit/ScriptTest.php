@@ -2,20 +2,18 @@
 
 declare(strict_types=1);
 
-use App\Document\Trait\Script\ScriptTrait;
+use App\Document\Noun;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class ScriptTest extends TestCase
 {
     /**
      * @return array<string,array<null|false|string>>
      */
-    public function toHiraganaProvider(): array
+    public static function toHiraganaProvider(): array
     {
         $tests = [
             'empty' => ['', null],
@@ -60,27 +58,24 @@ class ScriptTest extends TestCase
             ['maccha', false],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
     /**
-     * @dataProvider toHiraganaProvider
-     *
      * @param ?string $string
      */
+    #[DataProvider('toHiraganaProvider')]
     public function testToHiragana(
         ?string $string,
         string|null|bool $expected,
     ): void {
-        /** @var App\Document\Noun $mock */
-        $mock = $this->getMockForTrait(ScriptTrait::class);
-        $this->assertEquals($mock->toHiragana($string), $expected);
+        $this->assertEquals($expected, Noun::toHiragana($string));
     }
 
     /**
      * @return array<string,array<null|false|string>>
      */
-    public function toKatakanaProvider(): array
+    public static function toKatakanaProvider(): array
     {
         $tests = [
             'empty' => ['', null],
@@ -116,7 +111,7 @@ class ScriptTest extends TestCase
             ['hocchikisu', false],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
     /**
@@ -124,19 +119,18 @@ class ScriptTest extends TestCase
      *
      * @param ?string $string
      */
+    #[DataProvider('toKatakanaProvider')]
     public function testToKatakana(
         ?string $string,
         string|null|bool $expected,
     ): void {
-        /** @var App\Document\Noun $mock */
-        $mock = $this->getMockForTrait(ScriptTrait::class);
-        $this->assertEquals($mock->toKatakana($string), $expected);
+        $this->assertEquals($expected, Noun::toKatakana($string));
     }
 
     /**
      * @return array<string,array<null|false|string>>
      */
-    public function toRomajiProvider(): array
+    public static function toRomajiProvider(): array
     {
         $tests = [
             'empty' => ['', null],
@@ -175,41 +169,36 @@ class ScriptTest extends TestCase
             'integer' => ['1', false],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
     /**
-     * @dataProvider toRomajiProvider
-     *
      * @param ?string $string
      */
+    #[DataProvider('toRomajiProvider')]
     public function testToRomaji(
         ?string $string,
         string|null|bool $expected,
     ): void {
-        /** @var App\Document\Noun $mock */
-        $mock = $this->getMockForTrait(ScriptTrait::class);
-        $this->assertEquals($mock->toRomaji($string), $expected);
+        $this->assertEquals($expected, Noun::toRomaji($string));
     }
 
     /**
      * @return array<array<null|false|string>>
      */
-    public function detectProvider(): array
+    public static function detectProvider(): array
     {
-        /** @var App\Document\Noun $mock */
-        $mock = $this->getMockForTrait(ScriptTrait::class);
         $tests = [
-            ['あ', $mock::HIRAGANA],
-            ['しゃ', $mock::HIRAGANA],
-            ['ひ、び、か', $mock::HIRAGANA],
-            ['ゐ', $mock::HIRAGANA],
-            ['ア', $mock::KATAKANA],
-            ['シュ', $mock::KATAKANA],
-            ['ヒ、ビ、カ', $mock::KATAKANA],
-            ['ヰ', $mock::KATAKANA],
-            ['a', $mock::ROMAJI],
-            ['ā', $mock::ROMAJI],
+            ['あ', Noun::HIRAGANA],
+            ['しゃ', Noun::HIRAGANA],
+            ['ひ、び、か', Noun::HIRAGANA],
+            ['ゐ', Noun::HIRAGANA],
+            ['ア', Noun::KATAKANA],
+            ['シュ', Noun::KATAKANA],
+            ['ヒ、ビ、カ', Noun::KATAKANA],
+            ['ヰ', Noun::KATAKANA],
+            ['a', Noun::ROMAJI],
+            ['ā', Noun::ROMAJI],
             'empty' => ['', null],
             'integer' => ['1', null],
             ['字', null],
@@ -221,19 +210,15 @@ class ScriptTest extends TestCase
             ['あア', null],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
-    /**
-     * @dataProvider detectProvider
-     */
+    #[DataProvider('detectProvider')]
     public function testDetect(
         string $string,
         string|null $expected,
     ): void {
-        /** @var App\Document\Noun $mock */
-        $mock = $this->getMockForTrait(ScriptTrait::class);
-        $this->assertEquals($mock->detect($string), $expected);
+        $this->assertEquals($expected, Noun::detect($string));
     }
 
     /**
@@ -241,7 +226,7 @@ class ScriptTest extends TestCase
      *
      * @return array<string,array<null|false|string>>
      */
-    private function setProviderKeys(array $tests): array
+    private static function setProviderKeys(array $tests): array
     {
         $provider = [];
         foreach ($tests as $key => $test) {
