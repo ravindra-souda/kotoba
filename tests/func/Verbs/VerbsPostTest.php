@@ -5,16 +5,15 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Document\Verb;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\Exception\ClientException;
 
 /**
- * @internal
- *
- * @coversNothing
- *
  * @phpstan-import-type VerbType from Types
  * @phpstan-import-type VerbExpectedType from Types
  */
+#[CoversNothing]
 class VerbsPostTest extends KotobaApiTestCase
 {
     use Trait\BuildProviderTrait;
@@ -671,11 +670,10 @@ class VerbsPostTest extends KotobaApiTestCase
     ];
 
     /**
-     * @dataProvider validVerbsProvider
-     *
      * @param VerbType         $payload
      * @param VerbExpectedType $expected
      */
+    #[DataProvider('validVerbsProvider')]
     public function testVerbsPostValid(
         array $payload,
         array $expected,
@@ -709,7 +707,7 @@ class VerbsPostTest extends KotobaApiTestCase
     /**
      * @return array<string,list<VerbType>>
      */
-    public function validVerbsProvider(): array
+    public static function validVerbsProvider(): array
     {
         $provider = [];
 
@@ -722,10 +720,9 @@ class VerbsPostTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider invalidVerbsProvider
-     *
      * @param VerbType $payload
      */
+    #[DataProvider('invalidVerbsProvider')]
     public function testVerbsPostInvalid(array $payload, string $message): void
     {
         $this->expectException(ClientException::class);
@@ -753,8 +750,8 @@ class VerbsPostTest extends KotobaApiTestCase
     /**
      * @return array<string,array<string|VerbType>>
      */
-    public function invalidVerbsProvider(): array
+    public static function invalidVerbsProvider(): array
     {
-        return $this->buildPostProvider(self::POST_INVALID_VERBS);
+        return self::buildPostProvider(self::POST_INVALID_VERBS);
     }
 }

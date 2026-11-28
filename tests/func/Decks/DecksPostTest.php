@@ -6,17 +6,17 @@ namespace App\Tests;
 
 use App\Document\Deck;
 use App\Exception\CardsNotFoundException;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Component\HttpClient\Exception\ClientException;
 
 /**
- * @internal
- *
- * @coversNothing
- *
  * @phpstan-import-type DeckType from Types
  * @phpstan-import-type DeckExpectedType from Types
  * @phpstan-import-type CardExpectedType from Types
  */
+#[CoversNothing]
 class DecksPostTest extends KotobaApiTestCase
 {
     use Trait\BuildProviderTrait;
@@ -349,11 +349,10 @@ class DecksPostTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider validDeckProvider
-     *
      * @param DeckType $payload
      * @param DeckType $expected
      */
+    #[DataProvider('validDeckProvider')]
     public function testDecksPostValid(
         array $payload,
         string $payloadCardsKey,
@@ -397,7 +396,7 @@ class DecksPostTest extends KotobaApiTestCase
     /**
      * @return array<string,array<DeckType|string>>
      */
-    public function validDeckProvider(): array
+    public static function validDeckProvider(): array
     {
         return [
             'complete_deck' => [
@@ -484,10 +483,9 @@ class DecksPostTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider invalidDeckProvider
-     *
      * @param DeckType $payload
      */
+    #[DataProvider('invalidDeckProvider')]
     public function testDecksPostInvalid(array $payload, string $message): void
     {
         $this->expectException(ClientException::class);
@@ -527,9 +525,9 @@ class DecksPostTest extends KotobaApiTestCase
     /**
      * @return array<string,array<DeckType|string>>
      */
-    public function invalidDeckProvider(): array
+    public static function invalidDeckProvider(): array
     {
-        return $this->buildPostProvider(self::POST_INVALID_DECKS);
+        return self::buildPostProvider(self::POST_INVALID_DECKS);
     }
 
     public function testDecksPostInvalidAssociations(): void
@@ -688,10 +686,9 @@ class DecksPostTest extends KotobaApiTestCase
     }
 
     /**
-     * @depends testReverseMappingCard
-     *
      * @param array{0:DeckExpectedType,1:CardExpectedType} $fixtures
      */
+    #[Depends('testReverseMappingCard')]
     public function testNoCircularReferences(array $fixtures): void
     {
         [$deck, $card] = $fixtures;

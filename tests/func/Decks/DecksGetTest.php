@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Document\Deck;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 
 /**
- * @internal
- *
- * @coversNothing
- *
  * @phpstan-import-type DeckType from Types
  */
+#[CoversNothing]
 class DecksGetTest extends KotobaApiTestCase
 {
     private const GET_SEARCH_FIXTURES = [
@@ -125,10 +125,9 @@ class DecksGetTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider searchDeckProvider
-     *
      * @param DeckType $expected
      */
+    #[DataProvider('searchDeckProvider')]
     public function testDecksGetSearch(
         string $url,
         array $expected,
@@ -152,7 +151,7 @@ class DecksGetTest extends KotobaApiTestCase
     /**
      * @return array<string,array{url:string,expected:DeckType}>
      */
-    public function searchDeckProvider(): array
+    public static function searchDeckProvider(): array
     {
         return [
             'title' => [
@@ -171,10 +170,9 @@ class DecksGetTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider sortDeckProvider
-     *
      * @param list<DeckType> $expected
      */
+    #[DataProvider('sortDeckProvider')]
     public function testDecksGetSort(
         string $url,
         array $expected,
@@ -204,7 +202,7 @@ class DecksGetTest extends KotobaApiTestCase
     /**
      * @return array<string,array{url:string,expected:list<DeckType>}>
      */
-    public function sortDeckProvider(): array
+    public static function sortDeckProvider(): array
     {
         return [
             'order_asc' => [
@@ -277,9 +275,8 @@ class DecksGetTest extends KotobaApiTestCase
         return $content['member'][0]['@id'];
     }
 
-    /**
-     * @depends testDecksGetOneDeck
-     */
+
+    #[Depends('testDecksGetOneDeck')]
     public function testDecksGetOneDeckByCode(string $code): void
     {
         $response = static::createClient()->request(
@@ -311,9 +308,7 @@ class DecksGetTest extends KotobaApiTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
-    /**
-     * @dataProvider emptyCollectionProvider
-     */
+    #[DataProvider('emptyCollectionProvider')]
     public function testDecksGetEmptyCollection(string $url): void
     {
         static::createClient()->request(
@@ -335,7 +330,7 @@ class DecksGetTest extends KotobaApiTestCase
     /**
      * @return array{field:list<string>,enum:list<string>}
      */
-    public function emptyCollectionProvider(): array
+    public static function emptyCollectionProvider(): array
     {
         return [
             'field' => ['?title=dummy'], 'enum' => ['?type=kan'],

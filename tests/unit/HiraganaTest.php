@@ -4,17 +4,13 @@ declare(strict_types=1);
 
 use App\Document\Noun;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class HiraganaTest extends TestCase
 {
-    /**
-     * @dataProvider isValidHiraganaProvider
-     */
+    #[DataProvider('isValidHiraganaProvider')]
     public function testIsValidHiragana(?string $string, bool $expected): void
     {
         $this->assertSame($expected, Noun::isValidHiragana($string));
@@ -23,7 +19,7 @@ class HiraganaTest extends TestCase
     /**
      * @return array<array<null|bool|string>>
      */
-    public function isValidHiraganaProvider(): array
+    public static function isValidHiraganaProvider(): array
     {
         return [
             'true_empty' => ['', true],
@@ -43,9 +39,7 @@ class HiraganaTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider hasHiraganaOrKatakanaProvider
-     */
+    #[DataProvider('hasHiraganaOrKatakanaProvider')]
     public function testhasHiraganaOrKatakana(
         ?string $hiragana,
         ?string $katakana,
@@ -63,7 +57,7 @@ class HiraganaTest extends TestCase
     /**
      * @return array<array<null|bool|string>>
      */
-    public function hasHiraganaOrKatakanaProvider(): array
+    public static function hasHiraganaOrKatakanaProvider(): array
     {
         return [
             'true_hiragana_katakana' => ['あ', 'ア', true],
@@ -88,7 +82,7 @@ class HiraganaTest extends TestCase
     /**
      * @return array<array<null|bool|string>>
      */
-    public function hasHiraganaOrKatakanaSingleProvider(): array
+    public static function hasHiraganaOrKatakanaSingleProvider(): array
     {
         return [
             'true' => ['あ', true],
@@ -99,13 +93,12 @@ class HiraganaTest extends TestCase
     }
 
     /*
-     * @dataProvider hasHiraganaOrKatakanaSingleProvider
-     *
      * @param ?string $hiragana
      * @param bool $expected
      */
     /* uncomment this when there will be an object with only hiragana
        and no katakana property
+    #[DataProvider('hasHiraganaOrKatakanaSingleProvider')]
     public function testhasHiraganaOrKatakanaSingle(
         ?string $string,
         bool $expected

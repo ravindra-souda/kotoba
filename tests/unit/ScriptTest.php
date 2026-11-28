@@ -4,17 +4,13 @@ declare(strict_types=1);
 
 use App\Document\Noun;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class ScriptTest extends TestCase
 {
-    /**
-     * @dataProvider toHiraganaProvider
-     */
+    #[DataProvider('toHiraganaProvider')]
     public function testToHiragana(
         ?string $string,
         bool|string|null $expected,
@@ -25,7 +21,7 @@ class ScriptTest extends TestCase
     /**
      * @return array<string,array<null|false|string>>
      */
-    public function toHiraganaProvider(): array
+    public static function toHiraganaProvider(): array
     {
         $tests = [
             'empty' => ['', null],
@@ -70,12 +66,10 @@ class ScriptTest extends TestCase
             ['maccha', false],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
-    /**
-     * @dataProvider toKatakanaProvider
-     */
+    #[DataProvider('toKatakanaProvider')]
     public function testToKatakana(
         ?string $string,
         bool|string|null $expected,
@@ -86,7 +80,7 @@ class ScriptTest extends TestCase
     /**
      * @return array<string,array<null|false|string>>
      */
-    public function toKatakanaProvider(): array
+    public static function toKatakanaProvider(): array
     {
         $tests = [
             'empty' => ['', null],
@@ -122,12 +116,10 @@ class ScriptTest extends TestCase
             ['hocchikisu', false],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
-    /**
-     * @dataProvider toRomajiProvider
-     */
+    #[DataProvider('toRomajiProvider')]
     public function testToRomaji(
         ?string $string,
         bool|string|null $expected,
@@ -138,7 +130,7 @@ class ScriptTest extends TestCase
     /**
      * @return array<string,array<null|false|string>>
      */
-    public function toRomajiProvider(): array
+    public static function toRomajiProvider(): array
     {
         $tests = [
             'empty' => ['', null],
@@ -177,12 +169,10 @@ class ScriptTest extends TestCase
             'integer' => ['1', false],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
-    /**
-     * @dataProvider detectProvider
-     */
+    #[DataProvider('detectProvider')]
     public function testDetect(
         string $string,
         ?string $expected,
@@ -193,7 +183,7 @@ class ScriptTest extends TestCase
     /**
      * @return array<array<null|false|string>>
      */
-    public function detectProvider(): array
+    public static function detectProvider(): array
     {
         $tests = [
             ['あ', Noun::HIRAGANA],
@@ -217,7 +207,7 @@ class ScriptTest extends TestCase
             ['あア', null],
         ];
 
-        return $this->setProviderKeys($tests);
+        return self::setProviderKeys($tests);
     }
 
     /**
@@ -225,7 +215,7 @@ class ScriptTest extends TestCase
      *
      * @return array<string,array<null|false|string>>
      */
-    private function setProviderKeys(array $tests): array
+    private static function setProviderKeys(array $tests): array
     {
         $provider = [];
         foreach ($tests as $key => $test) {

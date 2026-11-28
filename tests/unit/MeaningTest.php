@@ -4,19 +4,16 @@ declare(strict_types=1);
 
 use App\Document\Noun;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-/**
- * @internal
- *
- * @coversNothing
- */
+#[CoversNothing]
 class MeaningTest extends TestCase
 {
     /**
-     * @dataProvider isValidMeaningProvider
-     *
      * @param null|array<mixed>|string $meaning
      */
+    #[DataProvider('isValidMeaningProvider')]
     public function testIsValidMeaning(
         array|string|null $meaning,
         int $expected,
@@ -27,7 +24,7 @@ class MeaningTest extends TestCase
     /**
      * @return array<string,array<mixed>|int>
      */
-    public function isValidMeaningProvider(): array
+    public static function isValidMeaningProvider(): array
     {
         $mandatoryLang = Noun::getMandatoryLang();
         $secondaryLang = Noun::getAllowedLangs()[1];
