@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Verb;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -13,7 +14,7 @@ use PHPUnit\Framework\Attributes\Depends;
  * @phpstan-import-type VerbType from Types
  */
 #[CoversNothing]
-class VerbsGetTest extends KotobaApiTestCase
+class VerbsGetTest extends ApiTestCase
 {
     private const GET_SEARCH_FIXTURES = [
         'hiragana' => [

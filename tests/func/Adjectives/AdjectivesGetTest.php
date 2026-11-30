@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Adjective;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Depends;
@@ -13,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * @phpstan-import-type AdjectiveType from Types
  */
 #[CoversNothing]
-class AdjectivesGetTest extends KotobaApiTestCase
+class AdjectivesGetTest extends ApiTestCase
 {
     private const GET_SEARCH_FIXTURES = [
         'hiragana' => [

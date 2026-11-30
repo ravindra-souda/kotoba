@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Deck;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -13,7 +14,7 @@ use PHPUnit\Framework\Attributes\Depends;
  * @phpstan-import-type DeckType from Types
  */
 #[CoversNothing]
-class DecksGetTest extends KotobaApiTestCase
+class DecksGetTest extends ApiTestCase
 {
     private const GET_SEARCH_FIXTURES = [
         'title' => [

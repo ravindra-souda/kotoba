@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Kanji;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -13,7 +14,7 @@ use Symfony\Component\HttpClient\Exception\ClientException;
  * @phpstan-import-type KanjiType from Types
  */
 #[CoversNothing]
-class KanjiPutTest extends KotobaApiTestCase
+class KanjiPutTest extends ApiTestCase
 {
     use Trait\BuildProviderTrait;
 

@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 
 #[CoversNothing]
-class AdjectivesDeleteTest extends KotobaApiTestCase
+class AdjectivesDeleteTest extends ApiTestCase
 {
     private const DELETE_VALID_ADJECTIVE = [
         'hiragana' => 'おいしい',

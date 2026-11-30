@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Deck;
 use App\Exception\CardsNotFoundException;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -17,7 +18,7 @@ use Symfony\Component\HttpClient\Exception\ClientException;
  * @phpstan-import-type CardExpectedType from Types
  */
 #[CoversNothing]
-class DecksPutTest extends KotobaApiTestCase
+class DecksPutTest extends ApiTestCase
 {
     use Trait\BuildProviderTrait;
     use Trait\CardAssociationTrait;

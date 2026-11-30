@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Kana;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -14,7 +15,7 @@ use Symfony\Component\HttpClient\Exception\ClientException;
  * @phpstan-import-type KanaExpectedType from Types
  */
 #[CoversNothing]
-class KanaPostTest extends KotobaApiTestCase
+class KanaPostTest extends ApiTestCase
 {
     use Trait\BuildProviderTrait;
 

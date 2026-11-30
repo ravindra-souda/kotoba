@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Noun;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -14,7 +15,7 @@ use Symfony\Component\HttpClient\Exception\ClientException;
  * @phpstan-import-type NounExpectedType from Types
  */
 #[CoversNothing]
-class NounsPostTest extends KotobaApiTestCase
+class NounsPostTest extends ApiTestCase
 {
     use Trait\BuildProviderTrait;
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Verb;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversNothing;
@@ -13,7 +14,7 @@ use Symfony\Component\HttpClient\Exception\ClientException;
 /**
  * @phpstan-import-type VerbType from Types
  */
-class VerbsPutTest extends KotobaApiTestCase
+class VerbsPutTest extends ApiTestCase
 {
     use Trait\BuildProviderTrait;
 

@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Adjective;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpClient\Exception\ClientException;
 
 #[CoversNothing]
-class AdjectivesPutTest extends KotobaApiTestCase
+class AdjectivesPutTest extends ApiTestCase
 {
     use Trait\BuildProviderTrait;
 
