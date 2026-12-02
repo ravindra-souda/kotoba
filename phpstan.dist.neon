@@ -9,3 +9,4 @@ parameters:
 includes:
     - vendor/phpstan/phpstan-symfony/extension.neon
     - vendor/phpstan/phpstan-symfony/rules.neon
+    - phar://phpstan.phar/conf/bleedingEdge.neon

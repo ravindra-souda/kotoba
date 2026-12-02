@@ -89,6 +89,7 @@
         "friendsofphp/php-cs-fixer": "^3.34",
         "justinrainbow/json-schema": "^5.2",
         "phpstan/phpstan": "^1.10",
+        "phpstan/phpstan-deprecation-rules": "^1.2",
         "phpstan/phpstan-symfony": "^1.3",
         "phpunit/phpunit": "^13.4",
         "symfony/browser-kit": "*",
