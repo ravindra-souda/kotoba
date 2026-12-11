@@ -233,6 +233,9 @@ class Adjective extends Card
         return $this->romaji;
     }
 
+    /**
+     * @return int<0,2>
+     */
     public function isValidGroup(): int
     {
         if (self::NA_ADJECTIVE === $this->group) {

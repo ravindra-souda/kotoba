@@ -236,6 +236,7 @@ class Verb extends Card
 
     /**
      * @param array<string,array<mixed>|string> $inflections
+     * @return int<0,5>
      */
     public function hasValidGroup(
         array|string|null $inflections

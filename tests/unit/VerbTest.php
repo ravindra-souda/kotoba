@@ -33,7 +33,7 @@ class VerbTest extends TestCase
     }
 
     /**
-     * @return array<string,array<array<mixed>|int>>>
+     * @return array<string,array<array<mixed>|int>>
      */
     public function hasValidGroupProvider(): array
     {
@@ -204,7 +204,7 @@ class VerbTest extends TestCase
     }
 
     /**
-     * @return array<string,array<array<mixed>|bool>>>
+     * @return array<string,array<array<mixed>|bool>>
      */
     public function conjugateValidProvider(): array
     {

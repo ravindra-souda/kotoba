@@ -14,7 +14,6 @@ class Kernel extends BaseKernel
     /**
      * @return list<string> An array of allowed values for APP_ENV
      *
-     * @phpstan-ignore method.unused (false positive raised by PHPStan 1.12)
      */
     private function getAllowedEnvs(): array
     {

@@ -87,6 +87,7 @@ trait MeaningTrait
 
     /**
      * @param array<string,array<string>> $meaning
+     * @return int<0,3>
      */
     public static function isValidMeaning(array|string|null $meaning): int
     {
