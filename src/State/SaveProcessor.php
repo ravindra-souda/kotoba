@@ -22,7 +22,7 @@ final class SaveProcessor implements ProcessorInterface
 {
     /**
      * @param ProcessorInterface<Adjective|Deck|DeckInput|Kana|Kanji|Noun|Verb, Adjective|Deck|Kana|Kanji|Noun|Verb> $persistProcessor
-     * @param ProcessorInterface<Adjective|Deck|DeckInput|Kana|Kanji|Noun|Verb, Adjective|Deck|Kana|Kanji|Noun|Verb> $removeProcessor
+     * @param ProcessorInterface<Adjective|Deck|DeckInput|Kana|Kanji|Noun|Verb, null> $removeProcessor
      */
     public function __construct(
         private ProcessorInterface $persistProcessor,
