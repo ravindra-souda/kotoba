@@ -286,8 +286,13 @@ class Adjective extends Card
         }
 
         [$base, $altBase] = $replacements;
-        $bases = [$base, mb_substr($base ?? '', 0, -1)];
-        $altBases = [$altBase, mb_substr($altBase ?? '', 0, -1)];
+
+        if ($base === null || $altBase === null) {
+            return $this;
+        }
+
+        $bases = [$base, mb_substr($base, 0, -1)];
+        $altBases = [$altBase, mb_substr($altBase, 0, -1)];
 
         $altInflections = str_replace(
             $bases,
