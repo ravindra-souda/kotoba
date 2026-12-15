@@ -108,7 +108,7 @@ trait CardAssociationTrait
      * @param array<string>                         $cards
      * @param array<string,CardExpectedType|string> $from
      *
-     * @return list<CardExpectedType|string>
+     * @return array<CardExpectedType|string>
      */
     private static function getDataFrom(array $cards, array $from): array
     {
