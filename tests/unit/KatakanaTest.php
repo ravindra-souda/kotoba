@@ -3,18 +3,17 @@
 declare(strict_types=1);
 
 use App\Document\Noun;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @coversNothing
  */
+#[CoversNothing]
 class KatakanaTest extends TestCase
 {
-    /**
-     * @dataProvider isValidKatakanaProvider
-     */
+    #[DataProvider('isValidKatakanaProvider')]
     public function testIsValidKatakana(
         ?string $string,
         bool $expected,
@@ -25,7 +24,7 @@ class KatakanaTest extends TestCase
     /**
      * @return array<array<null|bool|string>>
      */
-    public function isValidKatakanaProvider(): array
+    public static function isValidKatakanaProvider(): array
     {
         return [
             'true_empty' => ['', true],

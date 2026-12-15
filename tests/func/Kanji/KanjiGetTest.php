@@ -5,14 +5,16 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Document\Kanji;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 
 /**
- * @internal
- *
- * @coversNothing
- *
  * @phpstan-import-type KanjiType from Types
+ *
+ * @internal
  */
+#[CoversNothing]
 class KanjiGetTest extends KotobaApiTestCase
 {
     private const GET_SEARCH_FIXTURES = [
@@ -168,10 +170,9 @@ class KanjiGetTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider searchKanjiProvider
-     *
      * @param list<KanjiType> $expected
      */
+    #[DataProvider('searchKanjiProvider')]
     public function testKanjiGetSearch(
         string $url,
         array $expected,
@@ -198,7 +199,7 @@ class KanjiGetTest extends KotobaApiTestCase
     /**
      * @return array<string,array<string,list<KanjiType>|string>>
      */
-    public function searchKanjiProvider(): array
+    public static function searchKanjiProvider(): array
     {
         return [
             'kanji' => [
@@ -303,9 +304,7 @@ class KanjiGetTest extends KotobaApiTestCase
         return $content['member'][0]['@id'];
     }
 
-    /**
-     * @depends testKanjiGetOneKanji
-     */
+    #[Depends('testKanjiGetOneKanji')]
     public function testKanjiGetOneKanjiByCode(string $code): void
     {
         $response = static::createClient()->request(
@@ -337,9 +336,7 @@ class KanjiGetTest extends KotobaApiTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
-    /**
-     * @dataProvider emptyCollectionProvider
-     */
+    #[DataProvider('emptyCollectionProvider')]
     public function testKanjiGetEmptyCollection(string $url): void
     {
         static::createClient()->request(
@@ -361,7 +358,7 @@ class KanjiGetTest extends KotobaApiTestCase
     /**
      * @return array<array<string>>
      */
-    public function emptyCollectionProvider(): array
+    public static function emptyCollectionProvider(): array
     {
         return [
             'field' => ['?kunyomi=っ'],

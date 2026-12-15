@@ -5,14 +5,16 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Document\Adjective;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 
 /**
- * @internal
- *
- * @coversNothing
- *
  * @phpstan-import-type AdjectiveType from Types
+ *
+ * @internal
  */
+#[CoversNothing]
 class AdjectivesGetTest extends KotobaApiTestCase
 {
     private const GET_SEARCH_FIXTURES = [
@@ -186,10 +188,9 @@ class AdjectivesGetTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider searchAdjectiveProvider
-     *
      * @param list<AdjectiveType> $expected
      */
+    #[DataProvider('searchAdjectiveProvider')]
     public function testAdjectivesGetSearch(
         string $url,
         array $expected,
@@ -216,7 +217,7 @@ class AdjectivesGetTest extends KotobaApiTestCase
     /**
      * @return array<string,array<string,list<AdjectiveType>|string>>
      */
-    public function searchAdjectiveProvider(): array
+    public static function searchAdjectiveProvider(): array
     {
         return [
             'group_i' => [
@@ -365,10 +366,9 @@ class AdjectivesGetTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider sortAdjectiveProvider
-     *
      * @param list<AdjectiveType> $expected
      */
+    #[DataProvider('sortAdjectiveProvider')]
     public function testAdjectivesGetSort(
         string $url,
         array $expected,
@@ -401,7 +401,7 @@ class AdjectivesGetTest extends KotobaApiTestCase
     /**
      * @return array<string,array<string,list<AdjectiveType>|string>>
      */
-    public function sortAdjectiveProvider(): array
+    public static function sortAdjectiveProvider(): array
     {
         return [
             'romaji_asc' => [
@@ -477,9 +477,7 @@ class AdjectivesGetTest extends KotobaApiTestCase
         return $content['member'][0]['@id'];
     }
 
-    /**
-     * @depends testAdjectivesGetOneAdjective
-     */
+    #[Depends('testAdjectivesGetOneAdjective')]
     public function testAdjectivesGetOneAdjectiveByCode(string $code): void
     {
         $response = static::createClient()->request(
@@ -511,9 +509,7 @@ class AdjectivesGetTest extends KotobaApiTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
-    /**
-     * @dataProvider emptyCollectionProvider
-     */
+    #[DataProvider('emptyCollectionProvider')]
     public function testAdjectivesGetEmptyCollection(string $url): void
     {
         static::createClient()->request(
@@ -535,7 +531,7 @@ class AdjectivesGetTest extends KotobaApiTestCase
     /**
      * @return array<array<string>>
      */
-    public function emptyCollectionProvider(): array
+    public static function emptyCollectionProvider(): array
     {
         return [
             'field' => ['?romaji=dummy'],

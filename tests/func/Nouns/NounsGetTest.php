@@ -5,14 +5,16 @@ declare(strict_types=1);
 namespace App\Tests;
 
 use App\Document\Noun;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 
 /**
- * @internal
- *
- * @coversNothing
- *
  * @phpstan-import-type NounType from Types
+ *
+ * @internal
  */
+#[CoversNothing]
 class NounsGetTest extends KotobaApiTestCase
 {
     private const GET_SEARCH_FIXTURES = [
@@ -160,10 +162,9 @@ class NounsGetTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider searchNounsProvider
-     *
      * @param list<NounType> $expected
      */
+    #[DataProvider('searchNounsProvider')]
     public function testNounsGetSearch(
         string $url,
         array $expected,
@@ -190,7 +191,7 @@ class NounsGetTest extends KotobaApiTestCase
     /**
      * @return array<string,array<string,list<NounType>|string>>
      */
-    public function searchNounsProvider(): array
+    public static function searchNounsProvider(): array
     {
         return [
             'hiragana' => [
@@ -320,10 +321,9 @@ class NounsGetTest extends KotobaApiTestCase
     }
 
     /**
-     * @dataProvider sortNounsProvider
-     *
      * @param list<NounType> $expected
      */
+    #[DataProvider('sortNounsProvider')]
     public function testNounsGetSort(
         string $url,
         array $expected,
@@ -353,7 +353,7 @@ class NounsGetTest extends KotobaApiTestCase
     /**
      * @return array<string,array<string,list<NounType>|string>>
      */
-    public function sortNounsProvider(): array
+    public static function sortNounsProvider(): array
     {
         return [
             'romaji_asc' => [
@@ -407,9 +407,7 @@ class NounsGetTest extends KotobaApiTestCase
         return $content['member'][0]['@id'];
     }
 
-    /**
-     * @depends testNounsGetOneNoun
-     */
+    #[Depends('testNounsGetOneNoun')]
     public function testNounsGetOneNounByCode(string $code): void
     {
         $response = static::createClient()->request(
@@ -441,9 +439,7 @@ class NounsGetTest extends KotobaApiTestCase
         $this->assertResponseStatusCodeSame(404);
     }
 
-    /**
-     * @dataProvider emptyCollectionProvider
-     */
+    #[DataProvider('emptyCollectionProvider')]
     public function testNounsGetEmptyCollection(string $url): void
     {
         static::createClient()->request(
@@ -465,7 +461,7 @@ class NounsGetTest extends KotobaApiTestCase
     /**
      * @return array<array<string>>
      */
-    public function emptyCollectionProvider(): array
+    public static function emptyCollectionProvider(): array
     {
         return [
             'field' => ['?romaji=dummy'],
