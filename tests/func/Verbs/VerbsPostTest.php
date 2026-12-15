@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use App\Document\Verb;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -16,7 +17,7 @@ use Symfony\Component\HttpClient\Exception\ClientException;
  * @internal
  */
 #[CoversNothing]
-class VerbsPostTest extends KotobaApiTestCase
+class VerbsPostTest extends ApiTestCase
 {
     use Trait\BuildProviderTrait;
 

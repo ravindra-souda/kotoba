@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 
 /**
  * @internal
  */
 #[CoversNothing]
-class VerbsDeleteTest extends KotobaApiTestCase
+class VerbsDeleteTest extends ApiTestCase
 {
     private const DELETE_VALID_VERB = [
         'hiragana' => 'おきる',

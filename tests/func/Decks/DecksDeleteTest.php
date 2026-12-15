@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace App\Tests;
 
+use ApiPlatform\Test\ApiTestCase;
 use PHPUnit\Framework\Attributes\CoversNothing;
 
 /**
  * @internal
  */
 #[CoversNothing]
-class DecksDeleteTest extends KotobaApiTestCase
+class DecksDeleteTest extends ApiTestCase
 {
     private const DELETE_VALID_DECK = [
         'title' => 'deck to be deleted',
