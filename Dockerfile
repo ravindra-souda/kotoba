@@ -19,7 +19,17 @@ EXPOSE 8080
 FROM base AS dev
 COPY --from=composer:2.11 /usr/bin/composer /usr/bin/composer
 ENV COMPOSER_HOME=/home/${APP_USER}/.composer
-RUN apk add --no-cache unzip git
+RUN apk add --no-cache unzip git gnupg
+
+RUN wget -O phive.phar "https://phar.io/releases/phive.phar" \
+  && wget -O phive.phar.asc "https://phar.io/releases/phive.phar.asc" \
+  && gpg --keyserver hkps://keys.openpgp.org --recv-keys 0x6AF725270AB81E04D79442549D8A98B29B2D5D79 \
+  && gpg --verify phive.phar.asc phive.phar \
+  && rm phive.phar.asc \
+  && chmod +x phive.phar \
+  && mkdir /tools \
+  && mv phive.phar /tools/phive
+
 USER ${APP_USER}
 
 # vendor: Used for prod, get dependencies without any dev tools or scripts
