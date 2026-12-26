@@ -32,6 +32,7 @@ phpstan.neon
 ###< phive ###
 
 config/reference.php
+config/schema.json
 
 ###> phpunit ###
 /.phpunit.cache/
