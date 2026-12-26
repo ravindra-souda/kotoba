@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../schema.json
 doctrine_mongodb:
     auto_generate_proxy_classes: true
     auto_generate_hydrator_classes: true
@@ -24,8 +25,7 @@ when@prod:
                     type: service
                     id: doctrine_mongodb.system_cache_pool
 
-    framework:
-        cache:
-            pools:
-                doctrine_mongodb.system_cache_pool:
-                    adapter: cache.system
+    cache:
+        pools:
+            doctrine_mongodb.system_cache_pool:
+                adapter: cache.system
