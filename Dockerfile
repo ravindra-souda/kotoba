@@ -30,6 +30,9 @@ RUN wget -O phive.phar "https://phar.io/releases/phive.phar" \
   && chmod +x phive.phar \
   && mv phive.phar /usr/bin/phive
 
+RUN --mount=type=bind,from=ghcr.io/php/pie:bin,source=/pie,target=/usr/local/bin/pie \
+  pie install phpstan/turbo:2.4.1
+
 USER ${APP_USER}
 
 # vendor: Used for prod, get dependencies without any dev tools or scripts

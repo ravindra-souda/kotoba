@@ -3,4 +3,5 @@
   <phar name="php-cs-fixer" version="^3.95.33" installed="3.95.33" location="./tools/php-cs-fixer" copy="true"/>
   <phar name="captainhook" version="^5.29.4" installed="5.29.4" location="./tools/captainhook.phar" copy="true"/>
   <phar name="phpunit" version="^13.5.4" installed="13.5.4" location="./tools/phpunit.phar" copy="true"/>
+  <phar name="phpstan" version="2.4.1" installed="2.4.1" location="./tools/phpstan" copy="true"/>
 </phive>
