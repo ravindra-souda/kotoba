@@ -89,7 +89,7 @@ Le hook pre-commit est configuré pour lancer les tests et linter le code. Le co
 Pour lancer manuellement ce script du hook :
 
 ```sh
-./bin/php vendor/bin/captainhook hook:pre-commit
+./bin/php tools/captainhook.phar hook:pre-commit
 ```
 
 Pour bypasser le hook et toutes les vérifications mentionnées plus haut :
